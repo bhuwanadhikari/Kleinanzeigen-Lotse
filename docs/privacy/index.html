@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="../favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy – Kleinanzeigen-Lotse</title>
+<meta name="description" content="Privacy policy of the Kleinanzeigen-Lotse browser extension: no server, no tracking, everything stays in your browser.">
+<style>
+  :root { --text:#0c0c0b; --muted:#6a6862; --border:#e3e1dc; --surface:#f4f2ef; --green:#326916; --lime:#b5e941; --lime-soft:#e9f8c6; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--text); background:#fff; }
+  a { color:var(--green); }
+  .wrap { max-width:760px; margin:0 auto; padding:0 20px; }
+  header.top { display:flex; justify-content:space-between; align-items:center; padding:16px 0; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; color:inherit; text-decoration:none; }
+  .brand img { width:40px; height:40px; display:block; }
+  .lang button { font:inherit; font-size:14px; padding:4px 12px; border:1px solid var(--border); background:#fff; cursor:pointer; }
+  .lang button:first-child { border-radius:6px 0 0 6px; } .lang button:last-child { border-radius:0 6px 6px 0; border-left:0; }
+  .lang button.on { background:var(--lime-soft); color:var(--green); font-weight:700; }
+  .hero { background:var(--lime); padding:36px 0; }
+  h1 { font-size:clamp(28px,4.5vw,40px); line-height:1.15; margin:0 0 6px; letter-spacing:-.02em; }
+  .hero p { margin:0; color:#2d3a16; }
+  main { padding:36px 0 48px; }
+  h2 { font-size:22px; margin:32px 0 10px; letter-spacing:-.01em; }
+  ul { padding-left:22px; } li { margin:6px 0; }
+  .callout { background:var(--surface); border-left:4px solid var(--green); border-radius:6px; padding:14px 18px; font-weight:600; }
+  code { background:var(--surface); border:1px solid var(--border); border-radius:4px; padding:1px 6px; font-size:.9em; }
+  footer { border-top:1px solid var(--border); padding:24px 0; color:var(--muted); font-size:14px; }
+  [data-l] { display:none; } html[lang=de] [data-l=de], html[lang=en] [data-l=en] { display:revert; }
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <a class="brand" href="../"><img src="../logo.svg" alt="" width="40" height="40">Kleinanzeigen-Lotse</a>
+  <div class="lang" role="group" aria-label="Sprache / Language"><button data-set="de">DE</button><button data-set="en" class="on">EN</button></div>
+</header>
+<div class="hero"><div class="wrap">
+  <h1><span data-l="en">Privacy Policy</span><span data-l="de">Datenschutzerklärung</span></h1>
+  <p><span data-l="en">Last updated: 18 December 2026</span><span data-l="de">Stand: 18. Dezember 2026</span></p>
+</div></div>
+
+<main class="wrap">
+<div data-l="en">
+  <p>Kleinanzeigen-Lotse is a browser extension that adds a side panel to kleinanzeigen.de showing the route to an ad's location, product specs, and a list of recently viewed ads.</p>
+  <p class="callout">The developer does not operate any server and does not collect, receive, or sell any of your data. Everything the extension stores stays in your browser.</p>
+
+  <h2>Data stored on your device</h2>
+  <p>Using Chrome's local extension storage (<code>chrome.storage.local</code>), the extension saves:</p>
+  <ul>
+    <li>Ads you open on kleinanzeigen.de (title, price, location, description, image link, category, posting date, view count) so you can find them again in the "recently viewed" list.</li>
+    <li>Whether you have written to the seller of an ad.</li>
+    <li>Your settings: the starting address or postal code you type for route planning, travel mode, language, and panel size/collapsed state.</li>
+  </ul>
+  <p>This data never leaves your browser through the extension. You can delete it at any time by removing the extension.</p>
+
+  <h2>Data sent to third parties</h2>
+  <p>When you use the panel, your browser loads the following services directly, as it would if you opened them yourself:</p>
+  <ul>
+    <li><b>Google Maps</b> (maps.google.com) – the starting address you entered and the ad's location are sent to Google to draw the route. See Google's privacy policy.</li>
+    <li><b>Brave Search</b> (search.brave.com) – on the "Product data" tab, a question containing the ad title (and brand/model, if present) is sent to Brave's AI search to fetch product specs. See Brave's privacy policy.</li>
+    <li><b>Google Search / AI Mode</b> – only if you click the "Google AI Mode" button, which opens a new tab with the same question.</li>
+    <li><b>kleinanzeigen.de</b> – to show a previously unseen ad in the panel (for example from a message conversation), the extension requests that ad's page from kleinanzeigen.de with your normal session, like your browser would.</li>
+  </ul>
+  <p>The extension has no analytics, no telemetry, and no advertising.</p>
+
+  <h2>Permissions</h2>
+  <ul>
+    <li><code>storage</code> – save the data described above locally.</li>
+    <li><code>declarativeNetRequest</code> – remove the frame-blocking headers from Brave Search responses, only when Brave is embedded inside kleinanzeigen.de, so the specs can be shown in the panel.</li>
+    <li>Access to <code>kleinanzeigen.de</code> – read the ad you are viewing and show the panel.</li>
+    <li>Access to <code>search.brave.com</code> – display the embedded Brave answer and hide Brave's own header inside the panel.</li>
+  </ul>
+
+  <h2>Contact</h2>
+  <p>Questions? Open an issue on <a href="https://github.com/bhuwanadhikari/Kleinanzeigen-Lotse/issues">GitHub</a>.</p>
+</div>
+
+<div data-l="de">
+  <p>Kleinanzeigen-Lotse ist eine Browser-Erweiterung, die auf kleinanzeigen.de ein Seitenpanel mit der Route zum Standort der Anzeige, Produktdaten und einer Liste zuletzt angesehener Anzeigen einblendet.</p>
+  <p class="callout">Der Entwickler betreibt keinen Server und erhebt, empfängt oder verkauft keine deiner Daten. Alles, was die Erweiterung speichert, bleibt in deinem Browser.</p>
+
+  <h2>Auf deinem Gerät gespeicherte Daten</h2>
+  <p>Über den lokalen Erweiterungsspeicher von Chrome (<code>chrome.storage.local</code>) speichert die Erweiterung:</p>
+  <ul>
+    <li>Anzeigen, die du auf kleinanzeigen.de öffnest (Titel, Preis, Ort, Beschreibung, Bildlink, Kategorie, Einstelldatum, Anzahl der Aufrufe), damit du sie in der Liste „Zuletzt angesehen“ wiederfindest.</li>
+    <li>Ob du dem Verkäufer einer Anzeige geschrieben hast.</li>
+    <li>Deine Einstellungen: die für die Routenplanung eingegebene Startadresse oder Postleitzahl, Verkehrsmittel, Sprache sowie Größe/Eingeklappt-Status des Panels.</li>
+  </ul>
+  <p>Diese Daten verlassen deinen Browser nicht über die Erweiterung. Du kannst sie jederzeit löschen, indem du die Erweiterung entfernst.</p>
+
+  <h2>An Dritte übermittelte Daten</h2>
+  <p>Wenn du das Panel nutzt, lädt dein Browser die folgenden Dienste direkt, so als hättest du sie selbst geöffnet:</p>
+  <ul>
+    <li><b>Google Maps</b> (maps.google.com) – die eingegebene Startadresse und der Standort der Anzeige werden an Google gesendet, um die Route darzustellen. Siehe die Datenschutzerklärung von Google.</li>
+    <li><b>Brave Search</b> (search.brave.com) – im Tab „Produktdaten“ wird eine Frage mit dem Anzeigentitel (und ggf. Marke/Modell) an die KI-Suche von Brave gesendet, um technische Daten abzurufen. Siehe die Datenschutzerklärung von Brave.</li>
+    <li><b>Google Suche / KI-Modus</b> – nur wenn du auf „Google AI Mode“ klickst; dann öffnet sich ein neuer Tab mit derselben Frage.</li>
+    <li><b>kleinanzeigen.de</b> – um eine bisher nicht gesehene Anzeige im Panel anzuzeigen (z. B. aus einer Nachrichten-Unterhaltung), ruft die Erweiterung die Seite dieser Anzeige mit deiner normalen Sitzung bei kleinanzeigen.de ab, wie es dein Browser auch tun würde.</li>
+  </ul>
+  <p>Die Erweiterung enthält keine Analyse-, Telemetrie- oder Werbefunktionen.</p>
+
+  <h2>Berechtigungen</h2>
+  <ul>
+    <li><code>storage</code> – die oben beschriebenen Daten lokal speichern.</li>
+    <li><code>declarativeNetRequest</code> – die Frame-Sperr-Header der Brave-Search-Antworten entfernen, nur wenn Brave innerhalb von kleinanzeigen.de eingebettet ist, damit die Produktdaten im Panel angezeigt werden können.</li>
+    <li>Zugriff auf <code>kleinanzeigen.de</code> – die angezeigte Anzeige lesen und das Panel einblenden.</li>
+    <li>Zugriff auf <code>search.brave.com</code> – die eingebettete Brave-Antwort anzeigen und Braves eigene Kopfzeile im Panel ausblenden.</li>
+  </ul>
+
+  <h2>Kontakt</h2>
+  <p>Fragen? Eröffne ein Issue auf <a href="https://github.com/bhuwanadhikari/Kleinanzeigen-Lotse/issues">GitHub</a>.</p>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <a href="../">← Kleinanzeigen-Lotse</a> ·
+  <span data-l="en">Independent project – not affiliated with Kleinanzeigen, eBay, Google or Brave.</span><span data-l="de">Unabhängiges Projekt – nicht mit Kleinanzeigen, eBay, Google oder Brave verbunden.</span>
+</div></footer>
+
+<script>
+  const set = (l) => {
+    document.documentElement.lang = l;
+    document.querySelectorAll(".lang button").forEach((b) => b.classList.toggle("on", b.dataset.set === l));
+    document.title = l === "de" ? "Datenschutzerklärung – Kleinanzeigen-Lotse" : "Privacy Policy – Kleinanzeigen-Lotse";
+    try { localStorage.setItem("kzr-lang", l); } catch (e) {}
+  };
+  document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => set(b.dataset.set)));
+  let saved; try { saved = localStorage.getItem("kzr-lang"); } catch (e) {}
+  set(saved || ((navigator.language || "en").toLowerCase().startsWith("de") ? "de" : "en"));
+</script>
+</body>
+</html>

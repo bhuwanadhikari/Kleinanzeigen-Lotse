@@ -36,7 +36,7 @@ The extension has no analytics, no telemetry, and no advertising.
 
 ## Contact
 
-Questions: <YOUR-CONTACT-EMAIL>
+Questions: open an issue at <https://github.com/bhuwanadhikari/Kleinanzeigen-Lotse/issues>
 
 ## Disclaimer
 
