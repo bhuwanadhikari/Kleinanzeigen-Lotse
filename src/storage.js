@@ -1,7 +1,7 @@
 // Shared state + chrome.storage helpers
 (() => {
   const K = (window.KZR = window.KZR || {});
-  const state = { adId: null, mode: null, origin: "", travel: "d", collapsed: false, width: 40 };
+  const state = { adId: null, mode: null, tab: "where", tabAdId: null, origin: "", travel: "d", collapsed: false, width: 40 };
 
   // ---------- storage helpers ----------
   // After the extension is reloaded/updated, content scripts already running in open tabs lose

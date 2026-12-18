@@ -1,15 +1,24 @@
 {
   "manifest_version": 3,
   "name": "Kleinanzeigen Route Panel",
-  "version": "1.0.0",
-  "description": "Shows a Google Maps route from your location to the ad location on Kleinanzeigen ads and in messages, links phones, laptops and tablets to their full specs in Google AI Mode, and remembers visited ads.",
-  "permissions": ["storage"],
-  "host_permissions": ["https://www.kleinanzeigen.de/*"],
+  "version": "1.1.0",
+  "description": "Shows a Google Maps route from your location to the ad location on Kleinanzeigen ads and in messages, shows the item's specs from Brave AI search, and remembers visited ads.",
+  "permissions": ["storage", "declarativeNetRequest"],
+  "host_permissions": ["https://www.kleinanzeigen.de/*", "https://search.brave.com/*"],
+  "declarative_net_request": {
+    "rule_resources": [{ "id": "brave_frame", "enabled": true, "path": "rules.json" }]
+  },
   "content_scripts": [
     {
       "matches": ["https://www.kleinanzeigen.de/*"],
       "js": ["src/storage.js", "src/parse.js", "src/panel.js", "src/views.js", "content.js"],
       "css": ["panel.css"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://search.brave.com/*"],
+      "js": ["brave-frame.js"],
+      "all_frames": true,
       "run_at": "document_start"
     }
   ]
