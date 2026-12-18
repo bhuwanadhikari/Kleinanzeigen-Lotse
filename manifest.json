@@ -2,7 +2,20 @@
   "manifest_version": 3,
   "name": "Kleinanzeigen-Lotse",
   "version": "1.1.0",
-  "description": "Shows a Google Maps route from your location to the ad location on Kleinanzeigen ads and in messages, shows the item's specs from Brave AI search, and remembers visited ads.",
+  "description": "Route to the item, product specs and your recently viewed ads – right next to every Kleinanzeigen ad.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Kleinanzeigen-Lotse",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
   "permissions": ["storage", "declarativeNetRequest"],
   "host_permissions": ["https://www.kleinanzeigen.de/*", "https://search.brave.com/*"],
   "declarative_net_request": {

@@ -53,14 +53,16 @@
   const ARROW =
     '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" ' +
     'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
-  // Extension logo: green tile, lime map pin, dotted route underneath.
+  // Extension logo (same artwork as icons/icon.svg): green tile, lime map pin, dotted route underneath.
   const LOGO =
-    '<svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">' +
-    '<rect width="32" height="32" rx="9" fill="#326916"/>' +
-    '<path d="M16 4.5c-4.1 0-7.2 3.1-7.2 7 0 4.7 7.2 11.5 7.2 11.5s7.2-6.8 7.2-11.5c0-3.9-3.1-7-7.2-7z" fill="#b5e941"/>' +
-    '<circle cx="16" cy="11.5" r="2.7" fill="#326916"/>' +
-    '<path d="M6 27.2c3.6-2.7 6.2-.2 10-1.9s6.2.8 10-1.3" fill="none" stroke="#b5e941" stroke-width="1.7" ' +
-    'stroke-linecap="round" stroke-dasharray="0.1 3.1"/></svg>';
+    '<svg viewBox="16 16 96 96" width="32" height="32" aria-hidden="true" focusable="false">' +
+    '<defs><linearGradient id="kzr-lg-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8a1d"/><stop offset="1" stop-color="#27540f"/></linearGradient>' +
+    '<linearGradient id="kzr-lg-pin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8f25a"/><stop offset="1" stop-color="#a6dc2e"/></linearGradient></defs>' +
+    '<rect x="16" y="16" width="96" height="96" rx="26" fill="url(#kzr-lg-bg)"/>' +
+    '<path d="M33 96C45 104 53 90 66 93S78 99 86 91" fill="none" stroke="#b5e941" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 9"/>' +
+    '<circle cx="33" cy="96" r="5.5" fill="#fff"/>' +
+    '<path d="M64 26C49.5 26 39 36.6 39 50.5 39 68 64 88 64 88S89 68 89 50.5C89 36.6 78.5 26 64 26Z" fill="url(#kzr-lg-pin)"/>' +
+    '<circle cx="64" cy="50" r="10" fill="#2f6314"/></svg>';
 
   function extLink(href, label, title) {
     const a = el("a", "kzr-extlink");
