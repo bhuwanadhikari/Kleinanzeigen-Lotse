@@ -1,7 +1,7 @@
 // Kleinanzeigen-Lotse – entry point: page detection, header icon, polling
 (() => {
   const K = (window.KZR = window.KZR || {});
-  const { state, alive, set, get, getAd, saveAd, markMessaged, loadSettings, parseAd, fetchAd } = K;
+  const { t, state, alive, set, get, getAd, saveAd, markMessaged, loadSettings, parseAd, fetchAd } = K;
   const { render, renderRecent, applyLayout, ensurePanel, syncBackground, removeUi } = K;
 
   // ---------- page logic ----------
@@ -34,7 +34,7 @@
       return;
     }
     // Not visited before: load the ad in the background and remember it.
-    render({ title: "Loading ad…", price: "", location: "", description: "", destination: "" }, "");
+    render({ title: t("ad.loading"), price: "", location: "", description: "", destination: "" }, "");
     try {
       ad = await fetchAd(id);
       if (ad) await saveAd(ad);
@@ -63,8 +63,18 @@
     renderRecent();
   }
 
+  function syncMessagesLabel() {
+    const a = document.querySelector("#kzr-msg-item a");
+    const l = a && a.querySelector("[data-kzr-msg-label]");
+    if (!l || l.textContent === t("nav.messages")) return;
+    a.title = t("nav.messages");
+    a.setAttribute("aria-label", t("nav.messages"));
+    l.textContent = t("nav.messages");
+  }
+
   // Adds a "Nachrichten" speech-bubble icon right of "Meins" in the site header.
   function ensureMessagesIcon() {
+    syncMessagesLabel();
     const meins = document.getElementById("nav-menu-item-my-ads");
     const li = meins && meins.closest("li");
     if (!li || !li.parentElement) return;
@@ -76,8 +86,8 @@
     item.className = li.className;
     const a = document.createElement("a");
     a.href = "/m-nachrichten.html";
-    a.title = "Nachrichten";
-    a.setAttribute("aria-label", "Nachrichten");
+    a.title = t("nav.messages");
+    a.setAttribute("aria-label", t("nav.messages"));
     a.className = meins.className; // same look/hover as the Meins button
     a.style.textDecoration = "none";
     a.style.color = "inherit";
@@ -86,9 +96,10 @@
       'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" ' +
       'class="shrink-0 block align-middle w-large h-large">' +
       '<path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 8.7 8.7 0 0 1-3.7-.8L3 21l1.6-4.9A8.1 8.1 0 0 1 3.5 11.5 8.4 8.4 0 0 1 12 3.2a8.4 8.4 0 0 1 9 8.3z"/></svg></span>' +
-      '<span class="text-bodyRegularStrong">Nachrichten</span>';
+      '<span class="text-bodyRegularStrong" data-kzr-msg-label></span>';
     item.append(a);
     li.after(item);
+    syncMessagesLabel();
   }
 
   let timer = null;

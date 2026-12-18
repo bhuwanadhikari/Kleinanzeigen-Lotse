@@ -5,6 +5,12 @@
 
   let panel, toggleBtn, resizer;
 
+  // Re-apply translated texts of the shell elements (the views re-render themselves).
+  function relabel() {
+    if (resizer) resizer.title = K.t("resizer.title");
+    if (toggleBtn) toggleBtn.textContent = K.t("toggle.route");
+  }
+
   function applyLayout() {
     syncChrome();
     const open = !state.collapsed;
@@ -80,7 +86,7 @@
     panel.id = "kzr-panel";
     resizer = document.createElement("div");
     resizer.className = "kzr-resizer";
-    resizer.title = "Drag to resize";
+    resizer.title = K.t("resizer.title");
     resizer.addEventListener("pointerdown", (e) => {
       resizer.setPointerCapture(e.pointerId);
       resizer.classList.add("kzr-dragging");
@@ -102,7 +108,7 @@
     resizer.addEventListener("pointercancel", endDrag);
     toggleBtn = document.createElement("button");
     toggleBtn.id = "kzr-toggle";
-    toggleBtn.textContent = "Route";
+    toggleBtn.textContent = K.t("toggle.route");
     toggleBtn.addEventListener("click", () => {
       state.collapsed = false;
       set({ collapsed: false });
@@ -142,5 +148,5 @@
     document.documentElement.style.paddingRight = "";
   }
 
-  Object.assign(K, { getPanel: () => panel, applyLayout, syncBackground, ensurePanel, removeUi });
+  Object.assign(K, { getPanel: () => panel, relabel, applyLayout, syncBackground, ensurePanel, removeUi });
 })();

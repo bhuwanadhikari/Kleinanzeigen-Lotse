@@ -1,8 +1,10 @@
 // Panel views: ad route view and recently-viewed list
 (() => {
   const K = (window.KZR = window.KZR || {});
-  const { state, set, get, applyLayout, ensurePanel } = K;
+  const { state, set, get, applyLayout, ensurePanel, t } = K;
   let panel; // set by ensurePanel() at the start of each render
+
+  const TRAVEL = ["d", "r", "w", "b"];
 
   function el(tag, cls, text) {
     const e = document.createElement(tag);
@@ -18,7 +20,7 @@
       dirflg: state.travel,
       output: "embed",
       t: "k", // satellite view
-      hl: "en",
+      hl: state.lang,
     });
     return "https://maps.google.com/maps?" + q.toString();
   }
@@ -38,24 +40,14 @@
   }
   function specsQuery(ad) {
     const device = [ad.brand, ad.model].filter(Boolean).join(" ");
-    const subject = device ? `${device} (ad title: "${ad.title}")` : `"${ad.title}"`;
-    if (!isDevice(ad)) {
-      return (
-        `Specifications and key features of ${subject}. Include the launch date and the typical used price in ` +
-        `Germany (EUR). Answer as a compact table.`
-      );
-    }
-    return (
-      `Full specifications of ${subject}. Include: RAM, storage (ROM), processor/chipset, display size and type, ` +
-      `battery capacity, cameras, launch date, operating system and latest software version, ` +
-      `current price in Germany (EUR, new and used) and price in Nepal (NPR). Answer as a compact spec table.`
-    );
+    const subject = device ? `${device} ${t("q.adTitle", ad.title)}` : `"${ad.title}"`;
+    return t(isDevice(ad) ? "q.device" : "q.generic", subject);
   }
   // The iframe works because rules.json strips Brave's frame-blocking headers for requests from this site.
   const specsSrc = (ad) => "https://search.brave.com/ask?" + new URLSearchParams({ q: specsQuery(ad) });
   // udm=50 is Google's "AI Mode"
   const googleSpecsSrc = (ad) =>
-    "https://www.google.com/search?" + new URLSearchParams({ udm: "50", q: specsQuery(ad), hl: "en" });
+    "https://www.google.com/search?" + new URLSearchParams({ udm: "50", q: specsQuery(ad), hl: state.lang });
 
   // ---------- header ----------
   const ARROW =
@@ -86,7 +78,7 @@
     const head = el("div", "kzr-head");
     if (onBack) {
       const back = el("button", "", "←");
-      back.title = "Back to recently viewed ads";
+      back.title = t("head.back");
       back.addEventListener("click", onBack);
       head.append(back);
     }
@@ -95,8 +87,9 @@
     logo.innerHTML = LOGO;
     head.append(logo);
     head.append(el("span", "kzr-head-label", "Kleinanzeigen-Lotse"));
+    head.append(buildLangMenu());
     const close = el("button", "kzr-close", "×");
-    close.title = "Collapse";
+    close.title = t("head.collapse");
     close.addEventListener("click", () => {
       state.collapsed = true;
       set({ collapsed: true });
@@ -106,10 +99,63 @@
     return head;
   }
 
+  // Language dropdown (top right): a button showing the current language, opening a small menu.
+  function setLang(lang) {
+    if (lang === state.lang) return;
+    state.lang = lang;
+    set({ lang });
+    K.relabel();
+    if (K.rerender) K.rerender();
+  }
+  function buildLangMenu() {
+    const wrap = el("div", "kzr-lang");
+    const btn = el("button", "kzr-langbtn");
+    btn.type = "button";
+    btn.title = t("head.language");
+    btn.setAttribute("aria-haspopup", "listbox");
+    btn.setAttribute("aria-expanded", "false");
+    btn.append(el("span", "", state.lang.toUpperCase()));
+    btn.insertAdjacentHTML(
+      "beforeend",
+      '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" ' +
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
+    );
+    const menu = el("div", "kzr-langmenu");
+    menu.setAttribute("role", "listbox");
+    menu.hidden = true;
+    for (const [code, name] of Object.entries(K.LANGS)) {
+      const o = el("button", "kzr-langopt" + (code === state.lang ? " kzr-langopt-on" : ""), name);
+      o.type = "button";
+      o.setAttribute("role", "option");
+      o.setAttribute("aria-selected", String(code === state.lang));
+      o.addEventListener("click", (e) => {
+        e.stopPropagation();
+        menu.hidden = true;
+        setLang(code);
+      });
+      menu.append(o);
+    }
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      menu.hidden = !menu.hidden;
+      btn.setAttribute("aria-expanded", String(!menu.hidden));
+    });
+    wrap.append(btn, menu);
+    return wrap;
+  }
+  // close any open language menu on outside click / Escape
+  document.addEventListener("click", () => {
+    document.querySelectorAll("#kzr-panel .kzr-langmenu").forEach((m) => (m.hidden = true));
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") document.querySelectorAll("#kzr-panel .kzr-langmenu").forEach((m) => (m.hidden = true));
+  });
+
   function render(ad, sourceLabel, emptyMsg) {
     ensurePanel();
     panel = K.getPanel();
     panel.replaceChildren();
+    K.rerender = () => render(ad, sourceLabel, emptyMsg);
 
     const head = buildHead(
       state.mode === "recent"
@@ -126,14 +172,14 @@
     panel.append(head, band, nav);
 
     if (!ad) {
-      panel.append(el("div", "kzr-empty", emptyMsg || "Could not read this ad."));
+      panel.append(el("div", "kzr-empty", emptyMsg || t("ad.unreadable")));
       applyLayout();
       return;
     }
 
-    const t = el("div", "kzr-title", ad.title || "(no title)");
+    const t = el("div", "kzr-title", ad.title || t("ad.noTitle"));
     t.title = ad.title || "";
-    if (sourceLabel) t.append(el("span", "kzr-badge", sourceLabel));
+    if (sourceLabel) t.append(el("span", "kzr-badge", t("badge." + sourceLabel)));
     band.append(t);
 
     // white row (like the site's category nav): price and place
@@ -142,15 +188,15 @@
     if (ad.location) summary.append(el("span", "kzr-loc", ad.location));
     nav.append(summary);
     if ((state.mode === "messages" || state.mode === "recent") && ad.url) {
-      const a = el("a", "kzr-openad", "Open ad");
+      const a = el("a", "kzr-openad", t("ad.open"));
       a.href = ad.url;
       nav.append(a);
     }
 
     // description card
     const meta = [];
-    if (ad.postedAt) meta.push("Posted " + ad.postedAt);
-    if (ad.views != null) meta.push(ad.views + " views");
+    if (ad.postedAt) meta.push(t("ad.posted", ad.postedAt));
+    if (ad.views != null) meta.push(t("ad.views", ad.views));
     if (meta.length || ad.description) {
       const info = el("div", "kzr-info");
       if (meta.length) info.append(el("div", "kzr-when", meta.join(" · ")));
@@ -168,8 +214,8 @@
     const where = el("div", "kzr-tabpanel");
     const specs = el("div", "kzr-tabpanel");
     const defs = [
-      ["where", "Where is the item", where],
-      ["specs", "Product specs", specs],
+      ["where", t("tab.where"), where],
+      ["specs", t("tab.specs"), specs],
     ];
     let specsLoaded = false;
     const loadSpecs = () => {
@@ -205,16 +251,16 @@
     const controls = el("div", "kzr-controls");
     const input = el("input");
     input.type = "text";
-    input.placeholder = "Your address / postcode";
+    input.placeholder = t("route.placeholder");
     input.value = state.origin;
     const sel = el("select");
-    [["d", "Car"], ["r", "Transit"], ["w", "Walk"], ["b", "Bike"]].forEach(([v, l]) => {
-      const o = el("option", "", l);
+    TRAVEL.forEach((v) => {
+      const o = el("option", "", t("travel." + v));
       o.value = v;
       if (v === state.travel) o.selected = true;
       sel.append(o);
     });
-    const go = el("button", "kzr-go", "Route");
+    const go = el("button", "kzr-go", t("route.go"));
     const apply = async () => {
       state.origin = input.value.trim();
       state.travel = sel.value;
@@ -235,9 +281,9 @@
       f.referrerPolicy = "no-referrer-when-downgrade";
       f.allowFullscreen = true;
       where.append(f);
-      const foot = el("div", "kzr-foot", "Open in Google Maps: ");
-      [["d", "Car"], ["r", "Transit"], ["w", "Walk"], ["b", "Bike"]].forEach(([v, l]) => {
-        const a = el("a", "kzr-modelink", l);
+      const foot = el("div", "kzr-foot", t("route.openMaps"));
+      TRAVEL.forEach((v) => {
+        const a = el("a", "kzr-modelink", t("travel." + v));
         a.href = mapLink(state.origin, ad.destination, v);
         a.target = "_blank";
         a.rel = "noopener";
@@ -245,14 +291,14 @@
       });
       where.append(foot);
     } else {
-      where.append(el("div", "kzr-empty", "Enter your address or postcode above to see the route."));
+      where.append(el("div", "kzr-empty", t("route.empty")));
     }
 
     // "Product specs": Brave AI answer (iframe added on first open), with escape hatches below it
     const sfoot = el("div", "kzr-foot");
     sfoot.append(
-      extLink(specsSrc(ad), "Open in Brave", "Open the answer in Brave Search in a new tab"),
-      extLink(googleSpecsSrc(ad), "Google AI Mode", "Ask Google AI Mode the same question in a new tab")
+      extLink(specsSrc(ad), t("specs.openBrave"), t("specs.openBraveTitle")),
+      extLink(googleSpecsSrc(ad), t("specs.google"), t("specs.googleTitle"))
     );
     specs.append(sfoot);
 
@@ -264,9 +310,10 @@
     ensurePanel();
     panel = K.getPanel();
     panel.replaceChildren();
+    K.rerender = renderRecent;
     const head = buildHead();
     const band = el("div", "kzr-band");
-    band.append(el("div", "kzr-note", "Pick an ad to see the route to it"));
+    band.append(el("div", "kzr-note", t("recent.pick")));
     panel.append(head, band, el("div", "kzr-nav"));
 
     const s = await get(["ads"]);
@@ -276,14 +323,14 @@
       .slice(0, 50);
     if (state.adId) return; // user already picked an ad while loading
     if (!ads.length) {
-      panel.append(el("div", "kzr-empty", "Ads you open will show up here, so you can check their route later."));
+      panel.append(el("div", "kzr-empty", t("recent.empty")));
       applyLayout();
       return;
     }
     const list = el("div", "kzr-list");
     for (const ad of ads) {
       const row = el("div", "kzr-row");
-      row.title = "Show route";
+      row.title = t("recent.showRoute");
       if (ad.image) {
         const im = el("img", "kzr-thumb");
         im.src = ad.image;
@@ -296,17 +343,17 @@
       const body = el("div", "kzr-rowbody");
       const titleRow = el("div", "kzr-rowtitle", ad.title);
       if (ad.messaged) {
-        const m = el("span", "kzr-sent", "✉ Messaged");
-        m.title = "You already wrote to the seller of this ad";
+        const m = el("span", "kzr-sent", t("recent.messaged"));
+        m.title = t("recent.messagedTitle");
         titleRow.prepend(m);
         row.classList.add("kzr-messaged");
       }
       body.append(titleRow, el("div", "kzr-price", ad.price || ""), el("div", "kzr-loc", ad.location || ""));
-      const when = ad.savedAt ? new Date(ad.savedAt).toLocaleDateString("de-DE") : "";
+      const when = ad.savedAt ? new Date(ad.savedAt).toLocaleDateString(K.locale()) : "";
       const bits = [];
-      if (ad.postedAt) bits.push("Posted " + ad.postedAt);
-      if (when) bits.push("Viewed " + when);
-      if (ad.views != null) bits.push(ad.views + " views");
+      if (ad.postedAt) bits.push(t("ad.posted", ad.postedAt));
+      if (when) bits.push(t("recent.viewed", when));
+      if (ad.views != null) bits.push(t("ad.views", ad.views));
       if (bits.length) body.append(el("div", "kzr-when", bits.join(" · ")));
       row.append(body);
       row.addEventListener("click", () => K.showAdById(ad.id, "recent"));

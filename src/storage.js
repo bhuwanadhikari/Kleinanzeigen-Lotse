@@ -1,7 +1,7 @@
 // Shared state + chrome.storage helpers
 (() => {
   const K = (window.KZR = window.KZR || {});
-  const state = { adId: null, mode: null, tab: "where", tabAdId: null, origin: "", travel: "d", collapsed: false, width: 40 };
+  const state = { adId: null, mode: null, tab: "where", tabAdId: null, origin: "", travel: "d", lang: "de", collapsed: false, width: 40 };
 
   // ---------- storage helpers ----------
   // After the extension is reloaded/updated, content scripts already running in open tabs lose
@@ -31,9 +31,10 @@
     });
 
   async function loadSettings() {
-    const s = await get(["origin", "travel", "collapsed", "width", "lastAdId"]);
+    const s = await get(["origin", "travel", "collapsed", "width", "lastAdId", "lang"]);
     state.origin = s.origin || "Trier Hbf";
     state.travel = s.travel || "d";
+    state.lang = s.lang === "en" ? "en" : "de";
     state.collapsed = !!s.collapsed;
     state.lastAdId = s.lastAdId || null;
     state.width = Math.min(80, Math.max(20, s.width || 40));

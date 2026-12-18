@@ -83,7 +83,41 @@
   line-height: 1;
   cursor: pointer;
 }
-#kzr-panel .kzr-head .kzr-close { margin-left: auto; flex: 0 0 auto; }
+#kzr-panel .kzr-head .kzr-lang { position: relative; margin-left: auto; flex: 0 0 auto; }
+#kzr-panel .kzr-head .kzr-close { flex: 0 0 auto; }
+#kzr-panel .kzr-head button.kzr-langbtn {
+  width: auto;
+  height: 32px;
+  padding: 0 10px;
+  gap: 5px;
+  border: 1px solid var(--kzr-border-strong);
+  font-size: 13px;
+  font-weight: 700;
+}
+#kzr-panel .kzr-langmenu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 10;
+  min-width: 130px;
+  padding: 4px;
+  background: #fff;
+  border: 1px solid var(--kzr-border);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+#kzr-panel .kzr-langmenu[hidden] { display: none; }
+#kzr-panel .kzr-head .kzr-langopt {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+}
+#kzr-panel .kzr-head .kzr-langopt-on { background: var(--kzr-lime-soft); color: var(--kzr-green); }
 #kzr-panel .kzr-head button:hover { background: var(--kzr-surface); }
 
 #kzr-panel .kzr-band {
