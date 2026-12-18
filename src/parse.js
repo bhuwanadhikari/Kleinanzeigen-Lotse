@@ -7,6 +7,16 @@
     return e ? e.textContent.trim().replace(/[ \t]+/g, " ") : "";
   };
 
+  // Description text without embedded <style>/<script> blocks (sellers paste CSS into ads)
+  const descText = (doc, sel) => {
+    const e = doc.querySelector(sel);
+    if (!e) return "";
+    const c = e.cloneNode(true);
+    c.querySelectorAll("style, script").forEach((n) => n.remove());
+    c.querySelectorAll("br").forEach((n) => n.replaceWith("\n"));
+    return c.textContent.replace(/[ \t]+/g, " ").replace(/\n\s*\n+/g, "\n").trim();
+  };
+
   function buildDestination(locality, street) {
     // locality looks like "54296 Rheinland-Pfalz - Trier"
     const plz = (locality.match(/\b\d{5}\b/) || [""])[0];
@@ -72,7 +82,7 @@
       price: txt(doc, "#viewad-price"),
       location: locality,
       destination: buildDestination(locality, street),
-      description: txt(doc, "#viewad-description-text"),
+      description: descText(doc, "#viewad-description-text"),
       image: img ? img.content : "",
       category: parseCategory(doc),
       catId: (url.match(/\/\d{6,}-(\d+)-\d+/) || [])[1] || "", // the middle number of the ad URL
