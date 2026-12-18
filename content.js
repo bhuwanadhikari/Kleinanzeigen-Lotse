@@ -140,7 +140,7 @@
     }
     return siteBand;
   }
-  let chrome = { strip: 92, band: 164, nav: 49 };
+  let hdrMetrics = { strip: 92, band: 164, nav: 49 };
   function syncChrome() {
     if (!panel) return;
     const b = findSiteBand();
@@ -151,15 +151,15 @@
         const band = Math.round(r.height);
         // white category row under the band = rest of the <header>
         const hdr = document.querySelector("header");
-        const nav = hdr ? Math.round(hdr.getBoundingClientRect().bottom + window.scrollY - strip - band) : chrome.nav;
-        chrome = { strip, band, nav: nav >= 0 && nav <= 100 ? nav : chrome.nav };
+        const nav = hdr ? Math.round(hdr.getBoundingClientRect().bottom + window.scrollY - strip - band) : hdrMetrics.nav;
+        hdrMetrics = { strip, band, nav: nav >= 0 && nav <= 100 ? nav : hdrMetrics.nav };
       }
     }
-    panel.style.setProperty("--kzr-strip", chrome.strip + "px");
-    panel.style.setProperty("--kzr-band", chrome.band + "px");
-    panel.style.setProperty("--kzr-nav", chrome.nav + "px");
+    panel.style.setProperty("--kzr-strip", hdrMetrics.strip + "px");
+    panel.style.setProperty("--kzr-band", hdrMetrics.band + "px");
+    panel.style.setProperty("--kzr-nav", hdrMetrics.nav + "px");
     // the site header scrolls away with the page; slide the panel's header up the same way
-    const off = Math.max(0, Math.min(window.scrollY, chrome.strip + chrome.band));
+    const off = Math.max(0, Math.min(window.scrollY, hdrMetrics.strip + hdrMetrics.band));
     panel.style.top = -off + "px";
     panel.style.height = `calc(100vh + ${off}px)`;
   }
