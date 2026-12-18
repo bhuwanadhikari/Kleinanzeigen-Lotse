@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Kleinanzeigen Route Panel",
+  "version": "1.0.0",
+  "description": "Shows a Google Maps route from your location to the ad location on Kleinanzeigen ads and in messages, and remembers visited ads.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.kleinanzeigen.de/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.kleinanzeigen.de/*"],
+      "js": ["content.js"],
+      "css": ["panel.css"],
+      "run_at": "document_start"
+    }
+  ]
+}

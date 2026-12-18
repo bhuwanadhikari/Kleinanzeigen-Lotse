@@ -1,0 +1,84 @@
+#kzr-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 40vw;
+  height: 100vh;
+  z-index: 2147483000;
+  background: #fff;
+  border-left: 1px solid #d5d5d5;
+  box-shadow: -2px 0 8px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #222;
+  box-sizing: border-box;
+}
+#kzr-panel * { box-sizing: border-box; }
+#kzr-panel.kzr-collapsed { display: none; }
+
+#kzr-toggle {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  z-index: 2147483001;
+  background: #86b817;
+  color: #fff;
+  border: 0;
+  border-radius: 6px 0 0 6px;
+  padding: 10px 6px;
+  cursor: pointer;
+  font: 600 12px system-ui, sans-serif;
+  writing-mode: vertical-rl;
+  display: none;
+}
+#kzr-toggle.kzr-visible { display: block; }
+
+.kzr-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: #86b817;
+  color: #fff;
+  font-weight: 600;
+}
+.kzr-head button {
+  background: transparent;
+  border: 0;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.kzr-info { padding: 10px 12px; border-bottom: 1px solid #eee; max-height: 38%; overflow-y: auto; }
+.kzr-title { font-weight: 700; font-size: 15px; margin-bottom: 2px; }
+.kzr-price { color: #2a7a00; font-weight: 700; font-size: 16px; }
+.kzr-loc { color: #555; margin: 2px 0 6px; }
+.kzr-desc { white-space: pre-wrap; color: #333; font-size: 13px; }
+.kzr-badge { display: inline-block; font-size: 11px; background: #eef6d8; color: #4d6b0a; border-radius: 10px; padding: 1px 8px; margin-left: 6px; font-weight: 500; }
+.kzr-info a { color: #1a6fb5; }
+
+.kzr-controls { display: flex; gap: 6px; padding: 8px 12px; border-bottom: 1px solid #eee; flex-wrap: wrap; }
+.kzr-controls input { flex: 1 1 150px; padding: 6px 8px; border: 1px solid #bbb; border-radius: 4px; font: inherit; }
+.kzr-controls select, .kzr-controls button { padding: 6px 8px; border: 1px solid #bbb; border-radius: 4px; background: #f7f7f7; font: inherit; cursor: pointer; }
+.kzr-controls button.kzr-go { background: #86b817; color: #fff; border-color: #86b817; }
+
+.kzr-map { flex: 1 1 auto; min-height: 200px; border: 0; width: 100%; }
+.kzr-foot { padding: 6px 12px; font-size: 12px; border-top: 1px solid #eee; }
+.kzr-foot a { color: #1a6fb5; }
+.kzr-empty { padding: 16px 12px; color: #666; }
+
+.kzr-resizer {
+  position: absolute;
+  left: -4px;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  cursor: col-resize;
+  z-index: 1;
+  touch-action: none;
+}
+.kzr-resizer:hover, .kzr-resizer.kzr-dragging { background: rgba(0, 120, 215, 0.35); }
+.kzr-modelink { margin-left: 10px; font-weight: 600; }
