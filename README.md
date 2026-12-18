@@ -1,8 +1,8 @@
 # Kleinanzeigen-Lotse
 
-[![Website](https://img.shields.io/badge/website-GitHub%20Pages-326916)](https://bhuwanadhikari.github.io/Kleinanzeigen-Lotse/)
+[![Website](https://img.shields.io/badge/website-GitHub%20Pages-326916)](https://bhuwanadhikari.com.np/Kleinanzeigen-Lotse/)
 
-**🌐 Website: https://bhuwanadhikari.github.io/Kleinanzeigen-Lotse/**
+**🌐 Website: https://bhuwanadhikari.com.np/Kleinanzeigen-Lotse/**
 
 A browser extension that adds a handy panel next to every ad on [kleinanzeigen.de](https://www.kleinanzeigen.de): the route to the item, product specs, and your recently viewed ads.
 
