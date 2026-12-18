@@ -82,3 +82,13 @@
 }
 .kzr-resizer:hover, .kzr-resizer.kzr-dragging { background: rgba(0, 120, 215, 0.35); }
 .kzr-modelink { margin-left: 10px; font-weight: 600; }
+
+.kzr-head button + span { margin-left: 8px; margin-right: auto; }
+.kzr-list { flex: 1 1 auto; overflow-y: auto; }
+.kzr-row { display: flex; gap: 10px; padding: 10px 12px; border-bottom: 1px solid #eee; cursor: pointer; }
+.kzr-row:hover { background: #f4f9e6; }
+.kzr-thumb { flex: 0 0 72px; width: 72px; height: 72px; object-fit: cover; border-radius: 4px; background: #eee; }
+.kzr-rowbody { min-width: 0; }
+.kzr-rowtitle { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kzr-row .kzr-loc { margin: 0; font-size: 13px; }
+.kzr-when { color: #888; font-size: 12px; }

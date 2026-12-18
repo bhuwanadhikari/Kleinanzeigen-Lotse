@@ -148,6 +148,16 @@
     panel.replaceChildren(resizer);
 
     const head = el("div", "kzr-head");
+    if (state.mode === "recent") {
+      const back = el("button", "", "←");
+      back.title = "Back to recently viewed ads";
+      back.addEventListener("click", () => {
+        state.adId = null;
+        state.mode = null;
+        renderRecent();
+      });
+      head.append(back);
+    }
     head.append(el("span", "", "Route to ad"));
     const close = el("button", "", "×");
     close.title = "Collapse";
@@ -171,7 +181,7 @@
     if (sourceLabel) t.append(el("span", "kzr-badge", sourceLabel));
     info.append(t, el("div", "kzr-price", ad.price || ""), el("div", "kzr-loc", ad.location || ""));
     info.append(el("div", "kzr-desc", ad.description || ""));
-    if (state.mode === "messages" && ad.url) {
+    if ((state.mode === "messages" || state.mode === "recent") && ad.url) {
       const a = el("a", "", "Open ad");
       a.href = ad.url;
       info.append(a);
@@ -229,6 +239,57 @@
     applyLayout();
   }
 
+  async function renderRecent() {
+    ensurePanel();
+    panel.replaceChildren(resizer);
+    const head = el("div", "kzr-head");
+    head.append(el("span", "", "Recently viewed ads"));
+    const close = el("button", "", "×");
+    close.title = "Collapse";
+    close.addEventListener("click", () => {
+      state.collapsed = true;
+      set({ collapsed: true });
+      applyLayout();
+    });
+    head.append(close);
+    panel.append(head);
+
+    const s = await get(["ads"]);
+    const ads = Object.values(s.ads || {})
+      .filter((a) => a && a.title)
+      .sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0))
+      .slice(0, 50);
+    if (state.adId) return; // user already picked an ad while loading
+    if (!ads.length) {
+      panel.append(el("div", "kzr-empty", "Ads you open will show up here, so you can check their route later."));
+      applyLayout();
+      return;
+    }
+    const list = el("div", "kzr-list");
+    for (const ad of ads) {
+      const row = el("div", "kzr-row");
+      row.title = "Show route";
+      if (ad.image) {
+        const im = el("img", "kzr-thumb");
+        im.src = ad.image;
+        im.alt = "";
+        im.loading = "lazy";
+        row.append(im);
+      } else {
+        row.append(el("div", "kzr-thumb"));
+      }
+      const body = el("div", "kzr-rowbody");
+      body.append(el("div", "kzr-rowtitle", ad.title), el("div", "kzr-price", ad.price || ""), el("div", "kzr-loc", ad.location || ""));
+      const when = ad.savedAt ? new Date(ad.savedAt).toLocaleDateString("de-DE") : "";
+      if (when) body.append(el("div", "kzr-when", "Viewed " + when));
+      row.append(body);
+      row.addEventListener("click", () => showAdById(ad.id, "recent"));
+      list.append(row);
+    }
+    panel.append(list);
+    applyLayout();
+  }
+
   // ---------- page logic ----------
   const isAdPage = () => /^\/s-anzeige\//.test(location.pathname);
   const isMessages = () => /^\/m-nachrichten/.test(location.pathname);
@@ -280,16 +341,44 @@
     return true;
   }
 
-  // Panel stays on every page; on pages without an ad it keeps the last shown ad.
+  // Panel stays on every page; on pages without an ad it lists recently viewed ads.
   function handleOtherPage() {
     if (state.adId || state.fallbackShown) return;
     state.fallbackShown = true;
-    if (state.lastAdId) showAdById(state.lastAdId, "last");
-    else render(null, "", "Open an ad to see its route.");
+    renderRecent();
+  }
+
+  // Adds a "Nachrichten" speech-bubble icon right of "Meins" in the site header.
+  function ensureMessagesIcon() {
+    const meins = document.getElementById("nav-menu-item-my-ads");
+    const li = meins && meins.closest("li");
+    if (!li || !li.parentElement) return;
+    if (li.nextElementSibling && li.nextElementSibling.id === "kzr-msg-item") return;
+    const old = document.getElementById("kzr-msg-item");
+    if (old) old.remove();
+    const item = document.createElement("li");
+    item.id = "kzr-msg-item";
+    item.className = li.className;
+    const a = document.createElement("a");
+    a.href = "/m-nachrichten.html";
+    a.title = "Nachrichten";
+    a.setAttribute("aria-label", "Nachrichten");
+    a.className = meins.className; // same look/hover as the Meins button
+    a.style.textDecoration = "none";
+    a.style.color = "inherit";
+    a.innerHTML =
+      '<span class="size-large"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" ' +
+      'class="shrink-0 block align-middle w-large h-large">' +
+      '<path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 8.7 8.7 0 0 1-3.7-.8L3 21l1.6-4.9A8.1 8.1 0 0 1 3.5 11.5 8.4 8.4 0 0 1 12 3.2a8.4 8.4 0 0 1 9 8.3z"/></svg></span>' +
+      '<span class="text-bodyRegularStrong">Nachrichten</span>';
+    item.append(a);
+    li.after(item);
   }
 
   function tick() {
     if (!document.body) return;
+    ensureMessagesIcon();
     ensurePanel();
     if (isAdPage()) handleAdPage();
     else if (isMessages() && handleMessages()) return;
