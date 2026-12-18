@@ -28,6 +28,39 @@
     return "https://www.google.com/maps/dir/?" + q.toString();
   }
 
+  // ---------- device specs (Google AI Mode) ----------
+  // Kleinanzeigen category ids (middle number of the ad URL): phones, notebooks, tablets & readers, PCs, consoles.
+  const DEVICE_CATS = new Set(["173", "278", "285", "228", "279"]);
+  const DEVICE_NAME = /smartphone|handy|notebook|laptop|tablet|e-?reader|smartwatch|wearable|konsole/i;
+  function isDevice(ad) {
+    const catId = ad.catId || ((ad.url || "").match(/\/\d{6,}-(\d+)-\d+/) || [])[1];
+    return DEVICE_CATS.has(catId) || DEVICE_NAME.test(ad.category || "");
+  }
+  function specsQuery(ad) {
+    const device = [ad.brand, ad.model].filter(Boolean).join(" ");
+    const subject = device ? `${device} (ad title: "${ad.title}")` : `"${ad.title}"`;
+    return (
+      `Full specifications of ${subject}. Include: RAM, storage (ROM), processor/chipset, display size and type, ` +
+      `battery capacity, cameras, launch date, operating system and latest software version, ` +
+      `current price in Germany (EUR, new and used) and price in Nepal (NPR). Answer as a compact spec table.`
+    );
+  }
+  function specsSrc(ad) {
+    // udm=50 is Google's "AI Mode"
+    return "https://www.google.com/search?" + new URLSearchParams({ udm: "50", q: specsQuery(ad), hl: "en" });
+  }
+  function specsButton(ad) {
+    const open = el("a", "kzr-specs-btn");
+    open.href = specsSrc(ad);
+    open.target = "_blank";
+    open.rel = "noopener";
+    open.title = "Open the full results in Google AI Mode in a new tab";
+    open.innerHTML =
+      '<span>See full specs of this item</span>' +
+      '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
+    return open;
+  }
   function render(ad, sourceLabel, emptyMsg) {
     ensurePanel();
     panel = K.getPanel();
@@ -67,7 +100,14 @@
     const info = el("div", "kzr-info");
     const t = el("div", "kzr-title", ad.title || "(no title)");
     if (sourceLabel) t.append(el("span", "kzr-badge", sourceLabel));
-    info.append(t, el("div", "kzr-price", ad.price || ""), el("div", "kzr-loc", ad.location || ""));
+    if (isDevice(ad)) {
+      const row = el("div", "kzr-titlerow");
+      row.append(t, specsButton(ad));
+      info.append(row);
+    } else {
+      info.append(t);
+    }
+    info.append(el("div", "kzr-price", ad.price || ""), el("div", "kzr-loc", ad.location || ""));
     const meta = [];
     if (ad.postedAt) meta.push("Posted " + ad.postedAt);
     if (ad.views != null) meta.push(ad.views + " views");

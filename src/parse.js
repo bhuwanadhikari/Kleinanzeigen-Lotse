@@ -40,6 +40,23 @@
     return n ? parseInt(n, 10) : null;
   }
 
+  // Value of a row in the ad's "Details" list, e.g. detail(doc, "Marke") -> "Apple"
+  function detail(doc, label) {
+    for (const li of doc.querySelectorAll("#viewad-details .addetailslist--detail")) {
+      const v = li.querySelector(".addetailslist--detail--value");
+      if (v && li.firstChild && li.firstChild.textContent.trim() === label) return v.textContent.trim();
+    }
+    return "";
+  }
+
+  // Category name = last breadcrumb entry, e.g. "Smartphones", "Notebooks".
+  function parseCategory(doc) {
+    const names = doc.querySelectorAll('#vap-brdcrmb [itemprop="name"]');
+    const last = names.length ? names[names.length - 1].textContent.trim() : "";
+    const meta = doc.querySelector('#viewad-main meta[itemprop="category"]');
+    return last || (meta ? meta.content : "");
+  }
+
   function parseAd(doc, url) {
     const idFromUrl = (url.match(/\/(\d{6,})-\d+-\d+/) || [])[1];
     const idFromBox = (txt(doc, "#viewad-ad-id-box").match(/\d{6,}/) || [])[0];
@@ -57,6 +74,10 @@
       destination: buildDestination(locality, street),
       description: txt(doc, "#viewad-description-text"),
       image: img ? img.content : "",
+      category: parseCategory(doc),
+      catId: (url.match(/\/\d{6,}-(\d+)-\d+/) || [])[1] || "", // the middle number of the ad URL
+      brand: detail(doc, "Marke"),
+      model: detail(doc, "Modell"),
       postedAt: parsePostedDate(doc),
       views: parseViews(doc), // number of people who viewed the ad (at the time we saved it)
       savedAt: Date.now(),

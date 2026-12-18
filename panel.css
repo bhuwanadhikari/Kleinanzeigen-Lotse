@@ -243,3 +243,24 @@
   vertical-align: 1px;
 }
 .kzr-row.kzr-messaged { border-left: 3px solid var(--kzr-green); }
+
+/* "See full specs" button for phones / laptops / tablets */
+.kzr-titlerow { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.kzr-titlerow .kzr-title { flex: 1 1 auto; min-width: 0; }
+#kzr-panel .kzr-specs-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--kzr-green);
+  color: #fff !important;
+  font: 600 14px "Helvetica Neue", Helvetica, Arial, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+#kzr-panel .kzr-specs-btn:hover { background: var(--kzr-green-hover); text-decoration: none; }
+#kzr-panel .kzr-specs-btn:focus-visible { outline: 2px solid var(--kzr-green); outline-offset: 2px; }

@@ -48,7 +48,7 @@
     const old = ads[ad.id] || {};
     const merged = { ...old, ...ad };
     // Keep what a re-parse may not find (e.g. fetched in the background, or page not fully rendered).
-    for (const k of ["postedAt", "views", "messaged"]) {
+    for (const k of ["postedAt", "views", "messaged", "category", "catId", "brand", "model"]) {
       if (ad[k] == null || ad[k] === "") merged[k] = old[k];
     }
     ads[ad.id] = merged;
