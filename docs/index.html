@@ -20,19 +20,20 @@
   .lang button:first-child { border-radius:6px 0 0 6px; } .lang button:last-child { border-radius:0 6px 6px 0; border-left:0; }
   .lang button.on { background:var(--lime-soft); color:var(--green); font-weight:700; }
   .hero { background:var(--lime); }
-  .hero .wrap { padding-top:56px; padding-bottom:56px; display:grid; grid-template-columns:1.2fr .8fr; gap:32px; align-items:center; }
+  .hero .wrap { padding-top:56px; padding-bottom:56px; display:grid; gap:36px; }
   h1 { font-size:clamp(32px,5vw,48px); line-height:1.1; margin:0 0 14px; letter-spacing:-.02em; }
   .hero p { font-size:18px; margin:0 0 24px; max-width:34em; }
   .btn { display:inline-block; background:var(--green); color:#fff; padding:12px 22px; border-radius:8px; font-weight:700; text-decoration:none; }
   .btn:hover { background:var(--green-h); }
   .btn.ghost { background:transparent; color:var(--text); border:2px solid var(--text); padding:10px 20px; margin-left:8px; }
   .shot { display:block; width:100%; height:auto; border-radius:12px; border:1px solid var(--border); box-shadow:0 10px 36px rgba(0,0,0,.14); background:#fff; }
-  .hero .shot { max-width:360px; margin-left:auto; border:0; border-left:4px solid var(--green); border-radius:8px; }
+  .hero .shot { border:0; box-shadow:0 18px 50px rgba(0,0,0,.25); }
   .problem { background:var(--text); color:#fff; text-align:center; padding:44px 0; }
   .problem p { margin:0 auto; max-width:30em; font-size:clamp(22px,3.4vw,30px); line-height:1.3; font-weight:700; letter-spacing:-.01em; }
   .problem p span.hl { color:var(--lime); }
   .row { display:grid; grid-template-columns:1fr minmax(0,380px); gap:48px; align-items:center; padding:28px 0; }
   .row.flip { grid-template-columns:minmax(0,380px) 1fr; } .row.flip .txt { order:2; }
+  .row.wide { grid-template-columns:1fr; gap:24px; } .row.wide .txt { max-width:44em; order:0; }
   .kicker { display:inline-block; font:700 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--green); background:var(--lime-soft); padding:6px 10px; border-radius:99px; margin-bottom:14px; }
   .row h3 { font-size:clamp(24px,3.4vw,32px); line-height:1.15; letter-spacing:-.015em; margin:0 0 12px; }
   .row p { margin:0 0 12px; font-size:17px; color:#3d3c38; }
@@ -70,7 +71,7 @@
   footer { border-top:1px solid var(--border); padding:24px 0; color:var(--muted); font-size:14px; }
   footer .os { background:var(--surface); border-radius:8px; padding:12px 16px; color:var(--text); margin:0 0 16px; }
   [data-l] { display:none; } html[lang=de] [data-l=de], html[lang=en] [data-l=en] { display:revert; }
-  @media (max-width:760px){ .hero .wrap{ grid-template-columns:1fr; } .hero .shot{ margin:0 auto; } .row,.row.flip{ grid-template-columns:1fr; gap:24px; } .row.flip .txt{ order:0; } .row .shot{ max-width:340px; margin:0 auto; } }
+  @media (max-width:760px){ .row,.row.flip{ grid-template-columns:1fr; gap:24px; } .row.flip .txt{ order:0; } .row:not(.wide) .shot{ max-width:340px; margin:0 auto; } }
 </style>
 </head>
 <body>
@@ -86,7 +87,7 @@
     <a class="btn" href="#install"><span data-l="de">Von GitHub installieren</span><span data-l="en">Install from GitHub</span></a>
     <a class="btn ghost" href="https://github.com/bhuwanadhikari/Kleinanzeigen-Lotse"><span data-l="de">Quellcode ansehen</span><span data-l="en">View source</span></a>
   </div>
-  <img class="shot" src="img/panel-route.jpg" width="540" height="861" loading="lazy" alt="Das Lotse-Panel neben einer Anzeige: Route von Trier Hbf nach Bad Camberg mit 1 h 53 min und 188 km mit dem Auto" data-alt-de="Das Lotse-Panel neben einer Anzeige: Route von Trier Hbf nach Bad Camberg mit 1 h 53 min und 188 km mit dem Auto" data-alt-en="The Lotse panel next to an ad: route from Trier Hbf to Bad Camberg, 1 h 53 min and 188 km by car">
+  <img class="shot" src="img/window-route.jpg" width="1600" height="1084" alt="Chrome-Fenster mit einer Kleinanzeigen-Anzeige, rechts daneben das Lotse-Panel mit Beschreibung und ÖPNV-Route von Trier Hbf nach Bad Camberg" data-alt-de="Chrome-Fenster mit einer Kleinanzeigen-Anzeige, rechts daneben das Lotse-Panel mit Beschreibung und ÖPNV-Route von Trier Hbf nach Bad Camberg" data-alt-en="Chrome window with a Kleinanzeigen ad, and the Lotse panel beside it showing the description and a transit route from Trier Hbf to Bad Camberg">
 </div></div>
 
 <div class="problem"><div class="wrap">
@@ -114,24 +115,24 @@
     </div>
   </div>
 
-  <div class="row">
+  <div class="row wide">
     <div class="txt">
       <span class="kicker"><span data-l="de">Produktdaten</span><span data-l="en">Product specs</span></span>
       <h3><span data-l="de">Ist der Preis fair?</span><span data-l="en">Is the price fair?</span></h3>
       <p><span data-l="de">Der Tab „Produktdaten“ liefert technische Daten aus der KI-Suche von Brave: RAM, Speicher, Prozessor, Display, Akku, Kameras und Erscheinungsdatum. Offene Fragen stellst du direkt im Feld für Rückfragen.</span><span data-l="en">The “Product specs” tab brings technical data from Brave's AI search: RAM, storage, processor, display, battery, cameras and release date. Ask anything else in the follow-up field.</span></p>
       <ul class="chips"><li>iPhone 17 Pro Max</li><li>RAM · <span data-l="de">Speicher</span><span data-l="en">Storage</span> · <span data-l="de">Prozessor</span><span data-l="en">Processor</span></li><li><span data-l="de">Rückfragen</span><span data-l="en">Follow-ups</span></li></ul>
     </div>
-    <img class="shot" src="img/panel-specs.jpg" width="540" height="861" loading="lazy" alt="Tab Produktdaten mit der Spezifikationstabelle des iPhone 17 Pro Max" data-alt-de="Tab Produktdaten mit der Spezifikationstabelle des iPhone 17 Pro Max" data-alt-en="Product specs tab with the iPhone 17 Pro Max spec table">
+    <img class="shot" src="img/window-specs.jpg" width="1600" height="1084" loading="lazy" alt="Anzeige für ein iPhone 17 Pro Max, daneben das Panel mit dem Tab Produktdaten und der Spezifikationstabelle" data-alt-de="Anzeige für ein iPhone 17 Pro Max, daneben das Panel mit dem Tab Produktdaten und der Spezifikationstabelle" data-alt-en="An iPhone 17 Pro Max ad with the panel beside it, showing the Product specs tab and its spec table">
   </div>
 
-  <div class="row flip">
-    <img class="shot" src="img/panel-history.jpg" width="540" height="861" loading="lazy" alt="Zuletzt angesehene Anzeigen im Panel, eine Anzeige ist als Angeschrieben markiert" data-alt-de="Zuletzt angesehene Anzeigen im Panel, eine Anzeige ist als Angeschrieben markiert" data-alt-en="Recently viewed ads in the panel, one ad is marked “Angeschrieben” (messaged)">
+  <div class="row wide">
     <div class="txt">
       <span class="kicker"><span data-l="de">Zuletzt angesehen</span><span data-l="en">Recently viewed</span></span>
       <h3><span data-l="de">Welche Anzeige war das nochmal?</span><span data-l="en">Which ad was that again?</span></h3>
       <p><span data-l="de">Jede Anzeige, die du öffnest, wird gemerkt. Die Liste steht im Panel auf jeder Kleinanzeigen-Seite, und Anzeigen, denen du schon geschrieben hast, tragen die Markierung „Angeschrieben“.</span><span data-l="en">Every ad you open is remembered. The list is in the panel on every Kleinanzeigen page, and ads you already wrote to carry the “Angeschrieben” (messaged) tag.</span></p>
       <ul class="chips"><li><span data-l="de">Verlauf immer dabei</span><span data-l="en">History always there</span></li><li><b><span data-l="de">Angeschrieben</span><span data-l="en">Angeschrieben</span></b> · <span data-l="de">markiert</span><span data-l="en">tagged</span></li></ul>
     </div>
+    <img class="shot" src="img/window-history.jpg" width="1600" height="1084" loading="lazy" alt="Kleinanzeigen-Startseite, rechts das Panel mit den zuletzt angesehenen Anzeigen; einige sind als Angeschrieben markiert" data-alt-de="Kleinanzeigen-Startseite, rechts das Panel mit den zuletzt angesehenen Anzeigen; einige sind als Angeschrieben markiert" data-alt-en="Kleinanzeigen home page with the panel on the right listing recently viewed ads; some are tagged “Angeschrieben” (messaged)">
   </div>
 </div></section>
 
