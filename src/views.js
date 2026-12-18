@@ -53,16 +53,16 @@
   const ARROW =
     '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" ' +
     'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
-  // Extension logo (same artwork as icons/icon.svg): green tile, lime map pin, dotted route underneath.
+  // Extension logo (same artwork as icons/icon.svg): green tile, lime price tag with a navigation arrow.
   const LOGO =
     '<svg viewBox="16 16 96 96" width="32" height="32" aria-hidden="true" focusable="false">' +
-    '<defs><linearGradient id="kzr-lg-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8a1d"/><stop offset="1" stop-color="#27540f"/></linearGradient>' +
-    '<linearGradient id="kzr-lg-pin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8f25a"/><stop offset="1" stop-color="#a6dc2e"/></linearGradient></defs>' +
+    '<defs><linearGradient id="kzr-lg-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#43921f"/><stop offset="1" stop-color="#1d470b"/></linearGradient>' +
+    '<linearGradient id="kzr-lg-tag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dcfa7c"/><stop offset="1" stop-color="#a3d92a"/></linearGradient></defs>' +
     '<rect x="16" y="16" width="96" height="96" rx="26" fill="url(#kzr-lg-bg)"/>' +
-    '<path d="M33 96C45 104 53 90 66 93S78 99 86 91" fill="none" stroke="#b5e941" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 9"/>' +
-    '<circle cx="33" cy="96" r="5.5" fill="#fff"/>' +
-    '<path d="M64 26C49.5 26 39 36.6 39 50.5 39 68 64 88 64 88S89 68 89 50.5C89 36.6 78.5 26 64 26Z" fill="url(#kzr-lg-pin)"/>' +
-    '<circle cx="64" cy="50" r="10" fill="#2f6314"/></svg>';
+    '<g transform="translate(62 66) rotate(45)">' +
+    '<path d="M0-40 23-17V28Q23 34 17 34H-17Q-23 34-23 28V-17Z" fill="url(#kzr-lg-tag)" stroke="url(#kzr-lg-tag)" stroke-width="5" stroke-linejoin="round"/>' +
+    '<circle cx="0" cy="-20" r="5.5" fill="#1f4a0c"/>' +
+    '<path d="M0-5 13 25 0 18-13 25Z" fill="#1f4a0c" stroke="#1f4a0c" stroke-width="3" stroke-linejoin="round"/></g></svg>';
 
   function extLink(href, label, title) {
     const a = el("a", "kzr-extlink");

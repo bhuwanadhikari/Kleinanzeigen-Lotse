@@ -1,15 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 560" width="1400" height="560">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f8a1d"/><stop offset="1" stop-color="#1f4a0c"/></linearGradient>
-    <linearGradient id="pin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8f25a"/><stop offset="1" stop-color="#a6dc2e"/></linearGradient>
+    <linearGradient id="pin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dcfa7c"/><stop offset="1" stop-color="#a3d92a"/></linearGradient>
   </defs>
   <rect width="1400" height="560" fill="url(#bg)"/>
   <g transform="translate(150 110) scale(3.4) translate(-16 -16)">
     <rect x="16" y="16" width="96" height="96" rx="26" fill="#ffffff" fill-opacity="0.12"/>
-    <path d="M33 96 C 45 104, 53 90, 66 93 S 78 99, 86 91" fill="none" stroke="#b5e941" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 9"/>
-    <circle cx="33" cy="96" r="5.5" fill="#fff"/>
-    <path d="M64 26 C 49.5 26 39 36.6 39 50.5 C 39 68 64 88 64 88 S 89 68 89 50.5 C 89 36.6 78.5 26 64 26 Z" fill="url(#pin)"/>
-    <circle cx="64" cy="50" r="10" fill="#2f6314"/>
+    <g transform="translate(62 66) rotate(45)">
+      <path d="M0 -40 L23 -17 V28 Q23 34 17 34 H-17 Q-23 34 -23 28 V-17 Z" fill="url(#pin)" stroke="url(#pin)" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="0" cy="-20" r="5.5" fill="#24560e"/>
+      <path d="M0 -5 L13 25 L0 18 L-13 25 Z" fill="#24560e" stroke="#24560e" stroke-width="3" stroke-linejoin="round"/>
+    </g>
   </g>
   <text x="520" y="250" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="76" font-weight="700" fill="#fff">Kleinanzeigen-<tspan fill="#b5e941">Lotse</tspan></text>
   <text x="522" y="330" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="40" fill="#e6f5d0">Route zum Artikel, Produktdaten und</text>
