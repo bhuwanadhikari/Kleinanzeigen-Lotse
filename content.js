@@ -439,6 +439,21 @@
     else handleOtherPage();
   }
 
+  // On the homepage, list pages and search results, open ads in a new tab.
+  document.addEventListener(
+    "click",
+    (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (isAdPage() || !(e.target instanceof Element)) return;
+      const a = e.target.closest('a[href*="/s-anzeige/"]');
+      if (!a) return;
+      a.target = "_blank";
+      a.rel = "noopener";
+      e.stopPropagation(); // keep the site's own router from navigating in-place
+    },
+    true
+  );
+
   loadSettings().then(() => {
     applyLayout(); // reserve the panel's space immediately so the page doesn't jump
     tick();
