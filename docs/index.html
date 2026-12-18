@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kleinanzeigen-Lotse – Route, Produktdaten und Verlauf für Kleinanzeigen</title>
+<meta name="description" content="Browser-Erweiterung für kleinanzeigen.de: Google-Maps-Route zum Artikel, Produktdaten per KI-Suche und Verlauf angesehener Anzeigen.">
+<style>
+  :root { --text:#0c0c0b; --muted:#6a6862; --border:#e3e1dc; --surface:#f4f2ef; --green:#326916; --green-h:#28540f; --lime:#b5e941; --lime-soft:#e9f8c6; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--text); background:#fff; }
+  a { color:var(--green); }
+  .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
+  header.top { display:flex; justify-content:space-between; align-items:center; padding:16px 0; }
+  .brand { font-weight:800; font-size:18px; letter-spacing:-.01em; }
+  .lang button { font:inherit; font-size:14px; padding:4px 12px; border:1px solid var(--border); background:#fff; cursor:pointer; }
+  .lang button:first-child { border-radius:6px 0 0 6px; } .lang button:last-child { border-radius:0 6px 6px 0; border-left:0; }
+  .lang button.on { background:var(--lime-soft); color:var(--green); font-weight:700; }
+  .hero { background:var(--lime); }
+  .hero .wrap { padding-top:56px; padding-bottom:56px; display:grid; grid-template-columns:1.2fr .8fr; gap:32px; align-items:center; }
+  h1 { font-size:clamp(32px,5vw,48px); line-height:1.1; margin:0 0 14px; letter-spacing:-.02em; }
+  .hero p { font-size:18px; margin:0 0 24px; max-width:34em; }
+  .btn { display:inline-block; background:var(--green); color:#fff; padding:12px 22px; border-radius:8px; font-weight:700; text-decoration:none; }
+  .btn:hover { background:var(--green-h); }
+  .btn.ghost { background:transparent; color:var(--text); border:2px solid var(--text); padding:10px 20px; margin-left:8px; }
+  .mock { background:#fff; border-left:3px solid var(--green); border-radius:6px; box-shadow:0 8px 30px rgba(0,0,0,.15); overflow:hidden; font-size:14px; }
+  .mock .band { background:var(--lime); padding:10px 14px; font-weight:800; }
+  .mock .tabs { display:flex; border-bottom:1px solid var(--border); }
+  .mock .tabs span { padding:8px 14px; color:var(--muted); } .mock .tabs .on { color:var(--green); font-weight:700; border-bottom:2px solid var(--green); }
+  .mock .body { padding:12px 14px; }
+  .mock .input { border:1px solid #bbb; border-radius:6px; padding:6px 10px; color:var(--muted); margin-bottom:10px; }
+  .mock .map { height:96px; border-radius:6px; background:linear-gradient(135deg,#dfe9d3,#cfdcc2); position:relative; }
+  .mock .map::after { content:""; position:absolute; left:18%; top:70%; width:62%; height:3px; background:#2a6ff0; transform:rotate(-24deg); transform-origin:left; border-radius:2px; }
+  section { padding:56px 0; }
+  h2 { font-size:28px; margin:0 0 24px; letter-spacing:-.01em; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; }
+  .card { background:var(--surface); border-radius:10px; padding:20px; }
+  .card h3 { margin:0 0 6px; font-size:17px; } .card p { margin:0; color:var(--muted); font-size:15px; }
+  .alt { background:var(--surface); } .alt .card { background:#fff; }
+  ol.steps { padding-left:20px; max-width:42em; } ol.steps li { margin-bottom:10px; }
+  code { background:#fff; border:1px solid var(--border); border-radius:4px; padding:1px 6px; font-size:.9em; }
+  .alt code { background:#fff; }
+  .perm li { margin-bottom:6px; }
+  footer { border-top:1px solid var(--border); padding:24px 0; color:var(--muted); font-size:14px; }
+  [data-l] { display:none; } html[lang=de] [data-l=de], html[lang=en] [data-l=en] { display:revert; }
+  @media (max-width:760px){ .hero .wrap{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <span class="brand">Kleinanzeigen-Lotse</span>
+  <div class="lang" role="group" aria-label="Sprache / Language"><button data-set="de" class="on">DE</button><button data-set="en">EN</button></div>
+</header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <h1><span data-l="de">Weißt du, wie weit der Artikel wirklich weg ist?</span><span data-l="en">Know how far the item really is.</span></h1>
+    <p><span data-l="de">Eine Browser-Erweiterung für kleinanzeigen.de: Route zum Artikel, Produktdaten per KI-Suche und ein Verlauf deiner angesehenen Anzeigen – direkt neben der Anzeige.</span><span data-l="en">A browser extension for kleinanzeigen.de: route to the item, product specs via AI search and a history of ads you viewed – right next to the ad.</span></p>
+    <a class="btn" href="#install"><span data-l="de">Installieren</span><span data-l="en">Install</span></a>
+    <a class="btn ghost" href="https://github.com/bhuwanadhikari/Kleinanzeigen-Route-Panel"><span data-l="de">Quellcode</span><span data-l="en">Source code</span></a>
+  </div>
+  <div class="mock" aria-hidden="true">
+    <div class="band">Kleinanzeigen-Lotse</div>
+    <div class="tabs"><span class="on"><span data-l="de">Wo ist der Artikel</span><span data-l="en">Where is the item</span></span><span><span data-l="de">Produktdaten</span><span data-l="en">Product specs</span></span></div>
+    <div class="body"><div class="input"><span data-l="de">Deine Adresse / Postleitzahl</span><span data-l="en">Your address / postcode</span></div><div class="map"></div></div>
+  </div>
+</div></div>
+
+<section><div class="wrap">
+  <h2><span data-l="de">Funktionen</span><span data-l="en">Features</span></h2>
+  <div class="grid">
+    <div class="card"><h3>🗺️ <span data-l="de">Route zum Artikel</span><span data-l="en">Route to the item</span></h3><p><span data-l="de">Gib deine Adresse ein und sieh die Google-Maps-Route – mit Auto, ÖPNV, zu Fuß oder per Fahrrad.</span><span data-l="en">Enter your address and see the Google Maps route – by car, transit, on foot or by bike.</span></p></div>
+    <div class="card"><h3>📋 <span data-l="de">Produktdaten per KI</span><span data-l="en">AI product specs</span></h3><p><span data-l="de">Spezifikationen, Erscheinungsdatum und Gebrauchtpreis über Brave-KI-Suche – oder per Klick im Google-KI-Modus.</span><span data-l="en">Specs, release date and used price via Brave AI search – or one click away in Google AI Mode.</span></p></div>
+    <div class="card"><h3>🕘 <span data-l="de">Zuletzt angesehen</span><span data-l="en">Recently viewed</span></h3><p><span data-l="de">Angesehene Anzeigen werden gemerkt, inklusive Hinweis, wenn du dem Verkäufer schon geschrieben hast.</span><span data-l="en">Ads you open are remembered, including a note if you already messaged the seller.</span></p></div>
+    <div class="card"><h3>✉️ <span data-l="de">Auch in Nachrichten</span><span data-l="en">Works in messages too</span></h3><p><span data-l="de">Das Panel erscheint auch in deinem Nachrichten-Postfach, sobald du eine Konversation öffnest.</span><span data-l="en">The panel also shows up in your message inbox when you open a conversation.</span></p></div>
+    <div class="card"><h3>🌐 Deutsch &amp; English</h3><p><span data-l="de">Oberfläche auf Deutsch (Standard) oder Englisch. Anzeigentexte werden nie übersetzt.</span><span data-l="en">UI in German (default) or English. Ad content is never translated.</span></p></div>
+    <div class="card"><h3>🔒 <span data-l="de">Lokal &amp; ohne Konto</span><span data-l="en">Local, no account</span></h3><p><span data-l="de">Dein Verlauf bleibt im Browser. Keine Server, keine Registrierung, kein Tracking.</span><span data-l="en">Your history stays in your browser. No servers, no sign-up, no tracking.</span></p></div>
+  </div>
+</div></section>
+
+<section class="alt" id="install"><div class="wrap">
+  <h2><span data-l="de">Installation</span><span data-l="en">Installation</span></h2>
+  <ol class="steps">
+    <li><span data-l="de"><a href="https://github.com/bhuwanadhikari/Kleinanzeigen-Route-Panel/archive/refs/heads/main.zip">ZIP herunterladen</a> und entpacken (oder das Repository klonen).</span><span data-l="en"><a href="https://github.com/bhuwanadhikari/Kleinanzeigen-Route-Panel/archive/refs/heads/main.zip">Download the ZIP</a> and unpack it (or clone the repository).</span></li>
+    <li><span data-l="de">In Chrome, Brave oder Edge <code>chrome://extensions</code> öffnen und den <b>Entwicklermodus</b> aktivieren.</span><span data-l="en">In Chrome, Brave or Edge open <code>chrome://extensions</code> and enable <b>Developer mode</b>.</span></li>
+    <li><span data-l="de">„<b>Entpackte Erweiterung laden</b>“ klicken und den entpackten Ordner wählen.</span><span data-l="en">Click “<b>Load unpacked</b>” and select the unpacked folder.</span></li>
+    <li><span data-l="de">Eine Anzeige auf <code>kleinanzeigen.de</code> öffnen – das Panel erscheint rechts.</span><span data-l="en">Open an ad on <code>kleinanzeigen.de</code> – the panel appears on the right.</span></li>
+  </ol>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span data-l="de">Berechtigungen</span><span data-l="en">Permissions</span></h2>
+  <ul class="perm">
+    <li><code>kleinanzeigen.de</code> – <span data-l="de">um Anzeigendaten zu lesen und das Panel einzublenden.</span><span data-l="en">to read ad data and show the panel.</span></li>
+    <li><code>search.brave.com</code> – <span data-l="de">für die Produktdaten (Brave-KI-Suche); dafür werden Frame-Header dieser Seite angepasst.</span><span data-l="en">for product specs (Brave AI search); frame headers of that site are adjusted for embedding.</span></li>
+    <li><code>storage</code> – <span data-l="de">um Verlauf und Einstellungen lokal zu speichern.</span><span data-l="en">to store history and settings locally.</span></li>
+  </ul>
+</div></section>
+
+<footer><div class="wrap">
+  <span data-l="de">Inoffizielles Projekt – nicht mit Kleinanzeigen, Google oder Brave verbunden.</span><span data-l="en">Unofficial project – not affiliated with Kleinanzeigen, Google or Brave.</span>
+</div></footer>
+
+<script>
+  const set = (l) => {
+    document.documentElement.lang = l;
+    document.querySelectorAll(".lang button").forEach((b) => b.classList.toggle("on", b.dataset.set === l));
+    try { localStorage.setItem("kzr-lang", l); } catch (e) {}
+  };
+  document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => set(b.dataset.set)));
+  let saved; try { saved = localStorage.getItem("kzr-lang"); } catch (e) {}
+  set(saved || ((navigator.language || "de").toLowerCase().startsWith("de") ? "de" : "en"));
+</script>
+</body>
+</html>
