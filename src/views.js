@@ -158,6 +158,8 @@
     panel = K.getPanel();
     panel.replaceChildren();
     K.rerender = () => render(ad, sourceLabel, emptyMsg);
+    // ad view: slim header so the map gets the height
+    panel.classList.toggle("kzr-compact", !!ad);
 
     const head = buildHead(
       state.mode === "recent"
@@ -179,10 +181,10 @@
       return;
     }
 
-    const t = el("div", "kzr-title", ad.title || t("ad.noTitle"));
-    t.title = ad.title || "";
-    if (sourceLabel) t.append(el("span", "kzr-badge", t("badge." + sourceLabel)));
-    band.append(t);
+    const titleEl = el("div", "kzr-title", ad.title || t("ad.noTitle"));
+    titleEl.title = ad.title || "";
+    if (sourceLabel) titleEl.append(el("span", "kzr-badge", t("badge." + sourceLabel)));
+    band.append(titleEl);
 
     // white row (like the site's category nav): price and place
     const summary = el("div", "kzr-summary");
@@ -313,6 +315,7 @@
     panel = K.getPanel();
     panel.replaceChildren();
     K.rerender = renderRecent;
+    panel.classList.remove("kzr-compact");
     const head = buildHead();
     const band = el("div", "kzr-band");
     band.append(el("div", "kzr-note", t("recent.pick")));

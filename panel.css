@@ -142,6 +142,13 @@
 }
 #kzr-panel .kzr-band .kzr-badge { background: #fff; }
 
+/* Ad view: compact header instead of mirroring the site's tall header, so the map gets more room */
+#kzr-panel.kzr-compact .kzr-head { flex-basis: 52px; padding: 0 10px; font-size: 16px; }
+#kzr-panel.kzr-compact .kzr-logo svg { width: 26px; height: 26px; }
+#kzr-panel.kzr-compact .kzr-band { flex: 0 0 auto; padding: 8px 16px; }
+#kzr-panel.kzr-compact .kzr-band .kzr-title { font-size: 16px; line-height: 1.3; -webkit-line-clamp: 2; }
+#kzr-panel.kzr-compact .kzr-nav { flex-basis: 40px; }
+
 /* white row like the site's category nav; holds the "open in Google Maps" mode links */
 #kzr-panel .kzr-nav {
   flex: 0 0 var(--kzr-nav, 49px);
