@@ -33,17 +33,21 @@
   .mock .map::after { content:""; position:absolute; left:18%; top:70%; width:62%; height:3px; background:#2a6ff0; transform:rotate(-24deg); transform-origin:left; border-radius:2px; }
   section { padding:56px 0; }
   h2 { font-size:28px; margin:0 0 24px; letter-spacing:-.01em; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; }
-  .card { background:var(--surface); border-radius:10px; padding:20px; }
-  .card h3 { margin:0 0 6px; font-size:17px; } .card p { margin:0; color:var(--muted); font-size:15px; }
-  .alt { background:var(--surface); } .alt .card { background:#fff; }
-  ol.steps { padding-left:20px; max-width:42em; } ol.steps li { margin-bottom:10px; }
+  .uc { display:grid; grid-template-columns:repeat(auto-fit,minmax(380px,1fr)); gap:20px; }
+  .uc article { background:var(--surface); border-radius:14px; padding:28px; }
+  .uc .ico { font-size:32px; } .uc h3 { margin:8px 0 8px; font-size:21px; letter-spacing:-.01em; } .uc p { margin:0; color:#3d3c38; }
+  .alt { background:var(--surface); }
+  .how { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; }
+  .how div { display:flex; gap:14px; align-items:flex-start; } .how p { margin:0; }
+  .how b { flex:none; width:36px; height:36px; border-radius:50%; background:var(--green); color:#fff; display:grid; place-items:center; }
+  .fine { color:var(--muted); font-size:14px; margin-top:20px; }
   code { background:#fff; border:1px solid var(--border); border-radius:4px; padding:1px 6px; font-size:.9em; }
-  .alt code { background:#fff; }
-  .perm li { margin-bottom:6px; }
+  .cta { text-align:center; background:var(--green); color:#fff; } .cta h2 { font-size:34px; } .cta .fine { color:#d6e8c8; }
+  .cta .btn { background:var(--lime); color:#0c0c0b; } .cta .btn:hover { background:#c6f060; } .cta code { color:#0c0c0b; }
   footer { border-top:1px solid var(--border); padding:24px 0; color:var(--muted); font-size:14px; }
+  footer .os { background:var(--surface); border-radius:8px; padding:12px 16px; color:var(--text); margin:0 0 16px; }
   [data-l] { display:none; } html[lang=de] [data-l=de], html[lang=en] [data-l=en] { display:revert; }
-  @media (max-width:760px){ .hero .wrap{ grid-template-columns:1fr; } }
+  @media (max-width:760px){ .hero .wrap{ grid-template-columns:1fr; } .uc{ grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -67,37 +71,50 @@
 </div></div>
 
 <section><div class="wrap">
-  <h2><span data-l="de">Funktionen</span><span data-l="en">Features</span></h2>
-  <div class="grid">
-    <div class="card"><h3>🗺️ <span data-l="de">Route zum Artikel</span><span data-l="en">Route to the item</span></h3><p><span data-l="de">Gib deine Adresse ein und sieh die Google-Maps-Route – mit Auto, ÖPNV, zu Fuß oder per Fahrrad.</span><span data-l="en">Enter your address and see the Google Maps route – by car, transit, on foot or by bike.</span></p></div>
-    <div class="card"><h3>📋 <span data-l="de">Produktdaten per KI</span><span data-l="en">AI product specs</span></h3><p><span data-l="de">Spezifikationen, Erscheinungsdatum und Gebrauchtpreis über Brave-KI-Suche – oder per Klick im Google-KI-Modus.</span><span data-l="en">Specs, release date and used price via Brave AI search – or one click away in Google AI Mode.</span></p></div>
-    <div class="card"><h3>🕘 <span data-l="de">Zuletzt angesehen</span><span data-l="en">Recently viewed</span></h3><p><span data-l="de">Angesehene Anzeigen werden gemerkt, inklusive Hinweis, wenn du dem Verkäufer schon geschrieben hast.</span><span data-l="en">Ads you open are remembered, including a note if you already messaged the seller.</span></p></div>
-    <div class="card"><h3>✉️ <span data-l="de">Auch in Nachrichten</span><span data-l="en">Works in messages too</span></h3><p><span data-l="de">Das Panel erscheint auch in deinem Nachrichten-Postfach, sobald du eine Konversation öffnest.</span><span data-l="en">The panel also shows up in your message inbox when you open a conversation.</span></p></div>
-    <div class="card"><h3>🌐 Deutsch &amp; English</h3><p><span data-l="de">Oberfläche auf Deutsch (Standard) oder Englisch. Anzeigentexte werden nie übersetzt.</span><span data-l="en">UI in German (default) or English. Ad content is never translated.</span></p></div>
-    <div class="card"><h3>🔒 <span data-l="de">Lokal &amp; ohne Konto</span><span data-l="en">Local, no account</span></h3><p><span data-l="de">Dein Verlauf bleibt im Browser. Keine Server, keine Registrierung, kein Tracking.</span><span data-l="en">Your history stays in your browser. No servers, no sign-up, no tracking.</span></p></div>
+  <h2><span data-l="de">Wofür du den Lotse brauchst</span><span data-l="en">What you'll use it for</span></h2>
+  <div class="uc">
+    <article>
+      <div class="ico">🚗</div>
+      <h3><span data-l="de">„Lohnt sich die Fahrt?“</span><span data-l="en">“Is the drive worth it?”</span></h3>
+      <p><span data-l="de">Das Sofa ist 40 € günstiger – aber 90 km entfernt. Der Lotse zeigt dir sofort die Route und die Fahrzeit, mit Auto, ÖPNV, zu Fuß oder Fahrrad. Kein Tab-Wechsel, kein Abtippen der Adresse.</span><span data-l="en">The sofa is €40 cheaper – but 90 km away. The Lotse shows the route and travel time instantly, by car, transit, on foot or bike. No tab switching, no retyping addresses.</span></p>
+    </article>
+    <article>
+      <div class="ico">📱</div>
+      <h3><span data-l="de">„Ist der Preis fair?“</span><span data-l="en">“Is the price fair?”</span></h3>
+      <p><span data-l="de">Handy, Laptop oder Tablet im Angebot? Ein Klick auf „Produktdaten“ liefert RAM, Speicher, Prozessor, Erscheinungsdatum und den üblichen Gebrauchtpreis – per KI-Suche, direkt neben der Anzeige.</span><span data-l="en">Phone, laptop or tablet for sale? One click on “Product specs” gives you RAM, storage, processor, release date and the typical used price – via AI search, right beside the ad.</span></p>
+    </article>
+    <article>
+      <div class="ico">🕘</div>
+      <h3><span data-l="de">„Welche Anzeige war das nochmal?“</span><span data-l="en">“Which ad was that again?”</span></h3>
+      <p><span data-l="de">Wer vergleicht, verliert den Überblick. Der Lotse merkt sich jede Anzeige, die du ansiehst – samt Hinweis, ob du dem Verkäufer schon geschrieben hast. Route prüfen kannst du jederzeit nachträglich.</span><span data-l="en">Comparing means losing track. The Lotse remembers every ad you view – and flags the ones where you already messaged the seller. You can check the route any time later.</span></p>
+    </article>
+    <article>
+      <div class="ico">✉️</div>
+      <h3><span data-l="de">„Der Verkäufer hat geantwortet“</span><span data-l="en">“The seller replied”</span></h3>
+      <p><span data-l="de">Auch in deinen Nachrichten ist das Panel da: Konversation öffnen, Anzeige und Route sehen, Abholung planen.</span><span data-l="en">The panel is there in your messages too: open a conversation, see the ad and the route, plan the pickup.</span></p>
+    </article>
   </div>
 </div></section>
 
-<section class="alt" id="install"><div class="wrap">
-  <h2><span data-l="de">Installation</span><span data-l="en">Installation</span></h2>
-  <ol class="steps">
-    <li><span data-l="de"><a href="https://github.com/bhuwanadhikari/Kleinanzeigen-Route-Panel/archive/refs/heads/main.zip">ZIP herunterladen</a> und entpacken (oder das Repository klonen).</span><span data-l="en"><a href="https://github.com/bhuwanadhikari/Kleinanzeigen-Route-Panel/archive/refs/heads/main.zip">Download the ZIP</a> and unpack it (or clone the repository).</span></li>
-    <li><span data-l="de">In Chrome, Brave oder Edge <code>chrome://extensions</code> öffnen und den <b>Entwicklermodus</b> aktivieren.</span><span data-l="en">In Chrome, Brave or Edge open <code>chrome://extensions</code> and enable <b>Developer mode</b>.</span></li>
-    <li><span data-l="de">„<b>Entpackte Erweiterung laden</b>“ klicken und den entpackten Ordner wählen.</span><span data-l="en">Click “<b>Load unpacked</b>” and select the unpacked folder.</span></li>
-    <li><span data-l="de">Eine Anzeige auf <code>kleinanzeigen.de</code> öffnen – das Panel erscheint rechts.</span><span data-l="en">Open an ad on <code>kleinanzeigen.de</code> – the panel appears on the right.</span></li>
-  </ol>
+<section class="alt"><div class="wrap">
+  <h2><span data-l="de">So einfach geht's</span><span data-l="en">How it works</span></h2>
+  <div class="how">
+    <div><b>1</b><p><span data-l="de">Anzeige auf kleinanzeigen.de öffnen.</span><span data-l="en">Open an ad on kleinanzeigen.de.</span></p></div>
+    <div><b>2</b><p><span data-l="de">Dein Panel erscheint rechts – Adresse eingeben, fertig.</span><span data-l="en">Your panel appears on the right – enter your address, done.</span></p></div>
+    <div><b>3</b><p><span data-l="de">Route sehen, Produktdaten prüfen, entscheiden.</span><span data-l="en">See the route, check the specs, decide.</span></p></div>
+  </div>
+  <p class="fine"><span data-l="de">🌐 Deutsch &amp; English · 🔒 Verlauf bleibt lokal in deinem Browser · kein Konto, kein Tracking</span><span data-l="en">🌐 German &amp; English · 🔒 history stays local in your browser · no account, no tracking</span></p>
 </div></section>
 
-<section><div class="wrap">
-  <h2><span data-l="de">Berechtigungen</span><span data-l="en">Permissions</span></h2>
-  <ul class="perm">
-    <li><code>kleinanzeigen.de</code> – <span data-l="de">um Anzeigendaten zu lesen und das Panel einzublenden.</span><span data-l="en">to read ad data and show the panel.</span></li>
-    <li><code>search.brave.com</code> – <span data-l="de">für die Produktdaten (Brave-KI-Suche); dafür werden Frame-Header dieser Seite angepasst.</span><span data-l="en">for product specs (Brave AI search); frame headers of that site are adjusted for embedding.</span></li>
-    <li><code>storage</code> – <span data-l="de">um Verlauf und Einstellungen lokal zu speichern.</span><span data-l="en">to store history and settings locally.</span></li>
-  </ul>
+<section class="cta" id="install"><div class="wrap">
+  <h2><span data-l="de">Weniger Rätselraten. Mehr gute Deals.</span><span data-l="en">Less guesswork. More good deals.</span></h2>
+  <p><span data-l="de">Kostenlos für Chrome, Brave und Edge.</span><span data-l="en">Free for Chrome, Brave and Edge.</span></p>
+  <a class="btn" href="https://github.com/bhuwanadhikari/Kleinanzeigen-Route-Panel/archive/refs/heads/main.zip"><span data-l="de">ZIP herunterladen</span><span data-l="en">Download ZIP</span></a>
+  <p class="fine"><span data-l="de">Entpacken, in <code>chrome://extensions</code> den Entwicklermodus aktivieren und „Entpackte Erweiterung laden“ wählen.</span><span data-l="en">Unpack, enable Developer mode in <code>chrome://extensions</code> and choose “Load unpacked”.</span></p>
 </div></section>
 
 <footer><div class="wrap">
+  <p class="os"><b>Open source.</b> <span data-l="de">Der Quellcode ist öffentlich auf <a href="https://github.com/bhuwanadhikari/Kleinanzeigen-Route-Panel">GitHub</a> – lies ihn, prüfe ihn, verbessere ihn. Berechtigungen: kleinanzeigen.de, search.brave.com (Produktdaten) und lokaler Speicher.</span><span data-l="en">The source is public on <a href="https://github.com/bhuwanadhikari/Kleinanzeigen-Route-Panel">GitHub</a> – read it, audit it, improve it. Permissions: kleinanzeigen.de, search.brave.com (product specs) and local storage.</span></p>
   <span data-l="de">Inoffizielles Projekt – nicht mit Kleinanzeigen, Google oder Brave verbunden.</span><span data-l="en">Unofficial project – not affiliated with Kleinanzeigen, Google or Brave.</span>
 </div></footer>
 
