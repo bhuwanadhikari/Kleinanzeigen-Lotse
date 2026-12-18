@@ -21,7 +21,21 @@
   async function saveAd(ad) {
     const s = await get(["ads"]);
     const ads = s.ads || {};
-    ads[ad.id] = ad;
+    const old = ads[ad.id] || {};
+    const merged = { ...old, ...ad };
+    // Keep what a re-parse may not find (e.g. fetched in the background, or page not fully rendered).
+    for (const k of ["postedAt", "views", "messaged"]) {
+      if (ad[k] == null || ad[k] === "") merged[k] = old[k];
+    }
+    ads[ad.id] = merged;
+    await set({ ads });
+  }
+  // Flag an ad as "I wrote to the seller" (a conversation about it exists).
+  async function markMessaged(id) {
+    const s = await get(["ads"]);
+    const ads = s.ads || {};
+    if (!ads[id] || ads[id].messaged) return;
+    ads[id].messaged = true;
     await set({ ads });
   }
 
@@ -42,6 +56,28 @@
       .join(", ");
   }
 
+  const pad = (n) => String(n).padStart(2, "0");
+  const fmtDate = (d) => `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`;
+
+  // The ad shows "18.12.2026", "Heute, 14:30" or "Gestern, 09:12"; store an absolute date.
+  function parsePostedDate(doc) {
+    const t = txt(doc, "#viewad-extra-info");
+    const abs = t.match(/\b\d{2}\.\d{2}\.\d{4}\b/);
+    if (abs) return abs[0];
+    const d = new Date();
+    if (/Heute/i.test(t)) return fmtDate(d);
+    if (/Gestern/i.test(t)) {
+      d.setDate(d.getDate() - 1);
+      return fmtDate(d);
+    }
+    return "";
+  }
+
+  function parseViews(doc) {
+    const n = txt(doc, "#viewad-cntr-num").replace(/[^\d]/g, "");
+    return n ? parseInt(n, 10) : null;
+  }
+
   function parseAd(doc, url) {
     const idFromUrl = (url.match(/\/(\d{6,})-\d+-\d+/) || [])[1];
     const idFromBox = (txt(doc, "#viewad-ad-id-box").match(/\d{6,}/) || [])[0];
@@ -59,6 +95,8 @@
       destination: buildDestination(locality, street),
       description: txt(doc, "#viewad-description-text"),
       image: img ? img.content : "",
+      postedAt: parsePostedDate(doc),
+      views: parseViews(doc), // number of people who viewed the ad (at the time we saved it)
       savedAt: Date.now(),
     };
   }
@@ -180,6 +218,10 @@
     const t = el("div", "kzr-title", ad.title || "(no title)");
     if (sourceLabel) t.append(el("span", "kzr-badge", sourceLabel));
     info.append(t, el("div", "kzr-price", ad.price || ""), el("div", "kzr-loc", ad.location || ""));
+    const meta = [];
+    if (ad.postedAt) meta.push("Posted " + ad.postedAt);
+    if (ad.views != null) meta.push(ad.views + " views");
+    if (meta.length) info.append(el("div", "kzr-when", meta.join(" · ")));
     info.append(el("div", "kzr-desc", ad.description || ""));
     if ((state.mode === "messages" || state.mode === "recent") && ad.url) {
       const a = el("a", "", "Open ad");
@@ -279,9 +321,20 @@
         row.append(el("div", "kzr-thumb"));
       }
       const body = el("div", "kzr-rowbody");
-      body.append(el("div", "kzr-rowtitle", ad.title), el("div", "kzr-price", ad.price || ""), el("div", "kzr-loc", ad.location || ""));
+      const titleRow = el("div", "kzr-rowtitle", ad.title);
+      if (ad.messaged) {
+        const m = el("span", "kzr-sent", "✉ Messaged");
+        m.title = "You already wrote to the seller of this ad";
+        titleRow.prepend(m);
+        row.classList.add("kzr-messaged");
+      }
+      body.append(titleRow, el("div", "kzr-price", ad.price || ""), el("div", "kzr-loc", ad.location || ""));
       const when = ad.savedAt ? new Date(ad.savedAt).toLocaleDateString("de-DE") : "";
-      if (when) body.append(el("div", "kzr-when", "Viewed " + when));
+      const bits = [];
+      if (ad.postedAt) bits.push("Posted " + ad.postedAt);
+      if (when) bits.push("Viewed " + when);
+      if (ad.views != null) bits.push(ad.views + " views");
+      if (bits.length) body.append(el("div", "kzr-when", bits.join(" · ")));
       row.append(body);
       row.addEventListener("click", () => showAdById(ad.id, "recent"));
       list.append(row);
@@ -336,7 +389,8 @@
     if (!id) return false;
     if (state.adId !== id) {
       remember(id);
-      showAdById(id, "messages");
+      // An open conversation about this ad means a message was exchanged.
+      showAdById(id, "messages").then(() => markMessaged(id));
     }
     return true;
   }
