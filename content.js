@@ -113,11 +113,72 @@
   let panel, toggleBtn, resizer;
 
   function applyLayout() {
+    syncChrome();
     const open = !state.collapsed;
     document.documentElement.style.paddingRight = open ? state.width + "vw" : "";
     if (panel) panel.style.width = state.width + "vw";
     if (panel) panel.classList.toggle("kzr-collapsed", !open);
     if (toggleBtn) toggleBtn.classList.toggle("kzr-visible", !!panel && state.collapsed);
+  }
+
+  // ---------- header continuity ----------
+  // Mirrors the site's white top strip + lime band so the panel reads as the same header.
+  const LIME = "rgb(181, 233, 65)";
+  let siteBand = null;
+  function findSiteBand() {
+    if (siteBand && siteBand.isConnected) return siteBand;
+    siteBand = null;
+    for (let y = 0; y < 600 && !siteBand; y += 6) {
+      let e = document.elementFromPoint(4, y);
+      while (e && e !== document.body && e !== document.documentElement) {
+        if (getComputedStyle(e).backgroundColor === LIME) {
+          siteBand = e;
+          break;
+        }
+        e = e.parentElement;
+      }
+    }
+    return siteBand;
+  }
+  let chrome = { strip: 92, band: 164, nav: 49 };
+  function syncChrome() {
+    if (!panel) return;
+    const b = findSiteBand();
+    if (b) {
+      const r = b.getBoundingClientRect();
+      if (r.height > 20) {
+        const strip = Math.round(r.top + window.scrollY);
+        const band = Math.round(r.height);
+        // white category row under the band = rest of the <header>
+        const hdr = document.querySelector("header");
+        const nav = hdr ? Math.round(hdr.getBoundingClientRect().bottom + window.scrollY - strip - band) : chrome.nav;
+        chrome = { strip, band, nav: nav >= 0 && nav <= 100 ? nav : chrome.nav };
+      }
+    }
+    panel.style.setProperty("--kzr-strip", chrome.strip + "px");
+    panel.style.setProperty("--kzr-band", chrome.band + "px");
+    panel.style.setProperty("--kzr-nav", chrome.nav + "px");
+    // the site header scrolls away with the page; slide the panel's header up the same way
+    const off = Math.max(0, Math.min(window.scrollY, chrome.strip + chrome.band));
+    panel.style.top = -off + "px";
+    panel.style.height = `calc(100vh + ${off}px)`;
+  }
+
+  // The site's page background differs per page (white on home, beige on results/messages).
+  function syncBackground() {
+    if (!panel || state.collapsed) return;
+    const x = Math.max(0, window.innerWidth * (1 - state.width / 100) - 8);
+    let e = document.elementFromPoint(x, window.innerHeight - 40);
+    let bg = "";
+    while (e && e !== document.documentElement) {
+      const c = getComputedStyle(e).backgroundColor;
+      if (c && c !== "rgba(0, 0, 0, 0)" && c !== "transparent") {
+        bg = c;
+        break;
+      }
+      e = e.parentElement;
+    }
+    panel.style.setProperty("--kzr-page-bg", bg || "#fff");
   }
 
   function ensurePanel() {
@@ -155,6 +216,9 @@
       applyLayout();
     });
     document.body.append(panel, toggleBtn);
+    window.addEventListener("scroll", syncChrome, { passive: true });
+    window.addEventListener("resize", syncChrome);
+    syncChrome();
   }
 
   function el(tag, cls, text) {
@@ -205,7 +269,9 @@
       applyLayout();
     });
     head.append(close);
-    panel.append(head);
+    const band = el("div", "kzr-band");
+    const nav = el("div", "kzr-nav");
+    panel.append(head, band, nav);
 
     if (!ad) {
       panel.append(el("div", "kzr-empty", emptyMsg || "Could not read this ad."));
@@ -255,7 +321,7 @@
     input.addEventListener("keydown", (e) => e.key === "Enter" && apply());
     sel.addEventListener("change", apply);
     controls.append(input, sel, go);
-    panel.append(controls);
+    band.append(controls);
 
     // map
     if (state.origin) {
@@ -265,16 +331,14 @@
       f.referrerPolicy = "no-referrer-when-downgrade";
       f.allowFullscreen = true;
       panel.append(f);
-      const foot = el("div", "kzr-foot");
-      foot.append(el("span", "", "Directions & alternatives: "));
+      nav.append(el("span", "", "Google Maps: "));
       [["d", "Car"], ["r", "Transit"], ["w", "Walk"], ["b", "Bike"]].forEach(([v, l]) => {
         const a = el("a", "kzr-modelink", l);
         a.href = mapLink(state.origin, ad.destination, v);
         a.target = "_blank";
         a.rel = "noopener";
-        foot.append(a);
+        nav.append(a);
       });
-      panel.append(foot);
     } else {
       panel.append(el("div", "kzr-empty", "Enter your address or postcode above to see the route."));
     }
@@ -294,7 +358,9 @@
       applyLayout();
     });
     head.append(close);
-    panel.append(head);
+    const band = el("div", "kzr-band");
+    band.append(el("div", "kzr-note", "Pick an ad to see the route to it"));
+    panel.append(head, band, el("div", "kzr-nav"));
 
     const s = await get(["ads"]);
     const ads = Object.values(s.ads || {})
@@ -434,6 +500,7 @@
     if (!document.body) return;
     ensureMessagesIcon();
     ensurePanel();
+    syncBackground();
     if (isAdPage()) handleAdPage();
     else if (isMessages() && handleMessages()) return;
     else handleOtherPage();

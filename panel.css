@@ -18,8 +18,7 @@
   width: 40vw;
   height: 100vh;
   z-index: 2147483000;
-  background: #fff;
-  border-left: 1px solid var(--kzr-border);
+  background: var(--kzr-page-bg, #fff);
   display: flex;
   flex-direction: column;
   font: 14px/1.3 "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -27,6 +26,17 @@
   box-sizing: border-box;
 }
 #kzr-panel * { box-sizing: border-box; }
+/* divider only below the lime band, so the band runs unbroken from the site into the panel */
+#kzr-panel::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  top: calc(var(--kzr-strip, 92px) + var(--kzr-band, 164px) + var(--kzr-nav, 49px));
+  width: 1px;
+  background: var(--kzr-border);
+  pointer-events: none;
+}
 #kzr-panel.kzr-collapsed { display: none; }
 
 #kzr-toggle {
@@ -48,41 +58,62 @@
 #kzr-toggle:hover { background: var(--kzr-green-hover); }
 #kzr-toggle.kzr-visible { display: block; }
 
-/* header: white like the site body, with a lime accent line like the site's search bar */
-.kzr-head {
+/* White top strip (same height as the site's) + lime band, continuing the site header */
+#kzr-panel .kzr-head {
+  flex: 0 0 var(--kzr-strip, 92px);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 48px;
   padding: 0 16px;
   background: #fff;
   color: var(--kzr-text);
-  border-bottom: 1px solid var(--kzr-border);
-  box-shadow: inset 0 3px 0 var(--kzr-lime);
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 700;
 }
-.kzr-head button {
+#kzr-panel .kzr-head button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   padding: 0;
+  margin: 0;
   background: transparent;
   border: 0;
   border-radius: 999px;
   color: var(--kzr-text);
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1;
   cursor: pointer;
 }
-.kzr-head button:hover { background: var(--kzr-surface); }
+#kzr-panel .kzr-head button:hover { background: var(--kzr-surface); }
 
+#kzr-panel .kzr-band {
+  flex: 0 0 var(--kzr-band, 164px);
+  display: flex;
+  align-items: flex-start;
+  padding: 16px;
+  background: var(--kzr-lime);
+}
+
+/* white row like the site's category nav; holds the "open in Google Maps" mode links */
+#kzr-panel .kzr-nav {
+  flex: 0 0 var(--kzr-nav, 49px);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  overflow: hidden;
+  white-space: nowrap;
+  background: #fff;
+  border-bottom: 1px solid var(--kzr-border);
+  font-size: 14px;
+  color: var(--kzr-muted);
+}
 .kzr-info {
-  margin: 12px 16px 0;
+  margin: 16px 16px 0;
   padding: 12px 14px;
-  background: var(--kzr-surface);
+  background: #fff;
+  border: 1px solid var(--kzr-border);
   border-radius: 8px;
   max-height: 38%;
   overflow-y: auto;
@@ -102,38 +133,56 @@
   font-weight: 600;
   vertical-align: middle;
 }
-.kzr-info a, .kzr-foot a { color: var(--kzr-green); font-weight: 600; text-decoration: none; }
-.kzr-info a:hover, .kzr-foot a:hover { text-decoration: underline; }
+.kzr-info a, .kzr-nav a, .kzr-foot a { color: var(--kzr-green); font-weight: 600; text-decoration: none; }
+.kzr-info a:hover, .kzr-nav a:hover, .kzr-foot a:hover { text-decoration: underline; }
 
-.kzr-controls { display: flex; gap: 8px; padding: 12px 16px; flex-wrap: wrap; }
-.kzr-controls input {
-  flex: 1 1 150px;
-  height: 34px;
-  padding: 6px 8px;
-  border: 1px solid var(--kzr-border-strong);
-  border-radius: 4px;
+/* route controls styled like the site's white search pill */
+#kzr-panel .kzr-controls,
+#kzr-panel .kzr-note {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 48px;
+  padding: 0 8px 0 16px;
   background: #fff;
-  color: var(--kzr-text);
-  font: inherit;
+  border-radius: 999px;
 }
-.kzr-controls select {
-  height: 34px;
-  padding: 0 8px;
-  border: 1px solid var(--kzr-border-strong);
-  border-radius: 4px;
-  background: #fff;
+#kzr-panel .kzr-note { color: var(--kzr-muted); }
+#kzr-panel .kzr-controls input,
+#kzr-panel .kzr-controls select {
+  display: block;
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   color: var(--kzr-text);
-  font: inherit;
+  font: 14px "Helvetica Neue", Helvetica, Arial, sans-serif;
+  outline: 0;
+}
+#kzr-panel .kzr-controls input { flex: 1 1 auto; }
+#kzr-panel .kzr-controls select {
+  flex: 0 0 auto;
+  padding: 0 22px 0 12px;
+  margin-left: 12px;
+  border-left: 1px solid var(--kzr-border-strong);
   cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230c0c0b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 2px center / 14px;
 }
-.kzr-controls input:focus, .kzr-controls select:focus {
-  outline: 2px solid var(--kzr-green);
-  outline-offset: -1px;
-  border-color: var(--kzr-green);
-}
-.kzr-controls button {
-  height: 34px;
-  padding: 0 18px;
+#kzr-panel .kzr-controls input::placeholder { color: var(--kzr-muted); }
+#kzr-panel .kzr-controls button {
+  flex: 0 0 auto;
+  width: auto;
+  height: 32px;
+  margin: 0 0 0 8px;
+  padding: 0 16px;
   border: 0;
   border-radius: 999px;
   background: var(--kzr-green);
@@ -141,13 +190,14 @@
   font: 600 14px "Helvetica Neue", Helvetica, Arial, sans-serif;
   cursor: pointer;
 }
-.kzr-controls button:hover { background: var(--kzr-green-hover); }
+#kzr-panel .kzr-controls button:hover { background: var(--kzr-green-hover); }
+#kzr-panel .kzr-controls:focus-within { outline: 2px solid var(--kzr-green); outline-offset: 1px; }
 
 .kzr-map {
   flex: 1 1 auto;
   min-height: 200px;
   width: calc(100% - 32px);
-  margin: 0 16px;
+  margin: 12px 16px 0;
   border: 0;
   border-radius: 8px;
   background: var(--kzr-surface);
@@ -178,7 +228,7 @@
   border-radius: 8px;
   cursor: pointer;
 }
-.kzr-row:hover { background: var(--kzr-surface); }
+.kzr-row:hover { background: rgba(12, 12, 11, 0.05); }
 .kzr-thumb { flex: 0 0 72px; width: 72px; height: 72px; object-fit: cover; border-radius: 8px; background: var(--kzr-surface); }
 .kzr-rowbody { min-width: 0; }
 .kzr-rowtitle { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
