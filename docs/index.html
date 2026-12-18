@@ -5,8 +5,8 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="logo-128.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kleinanzeigen-Lotse – Route, Produktdaten und Verlauf für Kleinanzeigen</title>
-<meta name="description" content="Browser-Erweiterung für kleinanzeigen.de: Google-Maps-Route zum Artikel, Produktdaten per KI-Suche und Verlauf angesehener Anzeigen.">
+<title>Kleinanzeigen-Lotse – Du musst nicht mehr zurück zur Anzeige</title>
+<meta name="description" content="Du musst nicht mehr zurück zur Anzeige: Kleinanzeigen-Lotse zeigt neben jeder Anzeige die Route zum Verkäufer, Produktdaten und deinen Verlauf – auch in den Nachrichten. Kostenlos für Chrome, Brave und Edge.">
 <style>
   :root { --text:#0c0c0b; --muted:#6a6862; --border:#e3e1dc; --surface:#f4f2ef; --green:#326916; --green-h:#28540f; --lime:#b5e941; --lime-soft:#e9f8c6; }
   * { box-sizing: border-box; }
@@ -26,19 +26,39 @@
   .btn { display:inline-block; background:var(--green); color:#fff; padding:12px 22px; border-radius:8px; font-weight:700; text-decoration:none; }
   .btn:hover { background:var(--green-h); }
   .btn.ghost { background:transparent; color:var(--text); border:2px solid var(--text); padding:10px 20px; margin-left:8px; }
-  .mock { background:#fff; border-left:3px solid var(--green); border-radius:6px; box-shadow:0 8px 30px rgba(0,0,0,.15); overflow:hidden; font-size:14px; }
-  .mock .band { background:var(--lime); padding:10px 14px; font-weight:800; }
-  .mock .tabs { display:flex; border-bottom:1px solid var(--border); }
-  .mock .tabs span { padding:8px 14px; color:var(--muted); } .mock .tabs .on { color:var(--green); font-weight:700; border-bottom:2px solid var(--green); }
-  .mock .body { padding:12px 14px; }
-  .mock .input { border:1px solid #bbb; border-radius:6px; padding:6px 10px; color:var(--muted); margin-bottom:10px; }
-  .mock .map { height:96px; border-radius:6px; background:linear-gradient(135deg,#dfe9d3,#cfdcc2); position:relative; }
-  .mock .map::after { content:""; position:absolute; left:18%; top:70%; width:62%; height:3px; background:#2a6ff0; transform:rotate(-24deg); transform-origin:left; border-radius:2px; }
+  .shot { display:block; width:100%; height:auto; border-radius:12px; border:1px solid var(--border); box-shadow:0 10px 36px rgba(0,0,0,.14); background:#fff; }
+  .hero .shot { max-width:360px; margin-left:auto; border:0; border-left:4px solid var(--green); border-radius:8px; }
+  .problem { background:var(--text); color:#fff; text-align:center; padding:44px 0; }
+  .problem p { margin:0 auto; max-width:30em; font-size:clamp(22px,3.4vw,30px); line-height:1.3; font-weight:700; letter-spacing:-.01em; }
+  .problem p span.hl { color:var(--lime); }
+  .row { display:grid; grid-template-columns:1fr minmax(0,380px); gap:48px; align-items:center; padding:28px 0; }
+  .row.flip { grid-template-columns:minmax(0,380px) 1fr; } .row.flip .txt { order:2; }
+  .kicker { display:inline-block; font:700 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--green); background:var(--lime-soft); padding:6px 10px; border-radius:99px; margin-bottom:14px; }
+  .row h3 { font-size:clamp(24px,3.4vw,32px); line-height:1.15; letter-spacing:-.015em; margin:0 0 12px; }
+  .row p { margin:0 0 12px; font-size:17px; color:#3d3c38; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 0; padding:0; list-style:none; }
+  .chips li { background:var(--surface); border:1px solid var(--border); border-radius:99px; padding:4px 12px; font-size:14px; font-weight:600; }
+  .chips li b { color:var(--green); }
+  .climax { background:var(--green); color:#fff; padding:64px 0; }
+  .climax .kicker { background:var(--lime); color:var(--text); }
+  .climax h2 { font-size:clamp(28px,4.4vw,42px); line-height:1.1; max-width:20em; margin:0 0 14px; }
+  .climax .lead { font-size:18px; max-width:40em; margin:0 0 28px; color:#e6f3d9; }
+  .climax .shot { border:0; box-shadow:0 14px 50px rgba(0,0,0,.35); }
+  .climax .cap { display:flex; flex-wrap:wrap; gap:10px 28px; margin:22px 0 0; padding:0; list-style:none; color:#e6f3d9; font-size:15px; }
+  .climax .cap li::before { content:"✓ "; color:var(--lime); font-weight:800; }
+  .duo { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; }
+  .duo article { background:#fff; border:1px solid var(--border); border-radius:14px; padding:28px; }
+  .duo h3 { margin:0 0 8px; font-size:22px; letter-spacing:-.01em; } .duo p { margin:0 0 14px; color:#3d3c38; }
+  .duo .shot { max-width:300px; box-shadow:0 4px 18px rgba(0,0,0,.1); }
+  .steps { list-style:none; margin:0 0 24px; padding:0; display:grid; gap:16px; text-align:left; max-width:640px; margin-left:auto; margin-right:auto; }
+  .steps li { display:flex; gap:14px; align-items:flex-start; }
+  .steps b { flex:none; width:34px; height:34px; border-radius:50%; background:var(--lime); color:var(--text); display:grid; place-items:center; }
+  .steps p { margin:0; } .steps small { display:block; color:#d6e8c8; margin-top:2px; }
+  .cmd { display:flex; align-items:center; gap:8px; background:#0c0c0b; border-radius:8px; padding:8px 8px 8px 14px; margin-top:8px; }
+  .cta .cmd code { flex:1; min-width:0; overflow-x:auto; white-space:nowrap; background:transparent; border:0; color:#e9f8c6; padding:0; font-size:13px; }
+  .cmd button { flex:none; font:inherit; font-size:13px; font-weight:700; border:0; border-radius:6px; padding:6px 12px; background:var(--lime); color:var(--text); cursor:pointer; }
   section { padding:56px 0; }
   h2 { font-size:28px; margin:0 0 24px; letter-spacing:-.01em; }
-  .uc { display:grid; grid-template-columns:repeat(auto-fit,minmax(380px,1fr)); gap:20px; }
-  .uc article { background:var(--surface); border-radius:14px; padding:28px; }
-  .uc .ico { font-size:32px; } .uc h3 { margin:8px 0 8px; font-size:21px; letter-spacing:-.01em; } .uc p { margin:0; color:#3d3c38; }
   .alt { background:var(--surface); }
   .how { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; }
   .how div { display:flex; gap:14px; align-items:flex-start; } .how p { margin:0; }
@@ -50,7 +70,7 @@
   footer { border-top:1px solid var(--border); padding:24px 0; color:var(--muted); font-size:14px; }
   footer .os { background:var(--surface); border-radius:8px; padding:12px 16px; color:var(--text); margin:0 0 16px; }
   [data-l] { display:none; } html[lang=de] [data-l=de], html[lang=en] [data-l=en] { display:revert; }
-  @media (max-width:760px){ .hero .wrap{ grid-template-columns:1fr; } .uc{ grid-template-columns:1fr; } }
+  @media (max-width:760px){ .hero .wrap{ grid-template-columns:1fr; } .hero .shot{ margin:0 auto; } .row,.row.flip{ grid-template-columns:1fr; gap:24px; } .row.flip .txt{ order:0; } .row .shot{ max-width:340px; margin:0 auto; } }
 </style>
 </head>
 <body>
@@ -61,75 +81,118 @@
 
 <div class="hero"><div class="wrap">
   <div>
-    <h1><span data-l="de">Weißt du, wie weit der Artikel wirklich weg ist?</span><span data-l="en">Know how far the item really is.</span></h1>
-    <p><span data-l="de">Eine Browser-Erweiterung für kleinanzeigen.de: Route zum Artikel, Produktdaten per KI-Suche und ein Verlauf deiner angesehenen Anzeigen – direkt neben der Anzeige.</span><span data-l="en">A browser extension for kleinanzeigen.de: route to the item, product specs via AI search and a history of ads you viewed – right next to the ad.</span></p>
-    <a class="btn" href="#install"><span data-l="de">Installieren</span><span data-l="en">Install</span></a>
-    <a class="btn ghost" href="https://github.com/bhuwanadhikari/Kleinanzeigen-Route-Panel"><span data-l="de">Quellcode</span><span data-l="en">Source code</span></a>
+    <h1><span data-l="de">Du musst nicht mehr zurück zur Anzeige.</span><span data-l="en">You don't have to go back to the ad anymore.</span></h1>
+    <p><span data-l="de">Sieh direkt, wie weit der Verkäufer weg ist und wie du hinkommst – mit Auto, Bahn/Bus, zu Fuß oder mit dem Rad. Dazu Produktdaten und dein Verlauf, überall auf Kleinanzeigen, auch in den Nachrichten.</span><span data-l="en">See right away how far the seller is and how you get there – by car, bus/train, on foot or by bike. Plus product specs and your history, everywhere on Kleinanzeigen, even in your messages.</span></p>
+    <a class="btn" href="#install"><span data-l="de">Von GitHub installieren</span><span data-l="en">Install from GitHub</span></a>
+    <a class="btn ghost" href="https://github.com/bhuwanadhikari/Kleinanzeigen-Route-Panel"><span data-l="de">Quellcode ansehen</span><span data-l="en">View source</span></a>
   </div>
-  <div class="mock" aria-hidden="true">
-    <div class="band">Kleinanzeigen-Lotse</div>
-    <div class="tabs"><span class="on"><span data-l="de">Wo ist der Artikel</span><span data-l="en">Where is the item</span></span><span><span data-l="de">Produktdaten</span><span data-l="en">Product specs</span></span></div>
-    <div class="body"><div class="input"><span data-l="de">Deine Adresse / Postleitzahl</span><span data-l="en">Your address / postcode</span></div><div class="map"></div></div>
-  </div>
+  <img class="shot" src="img/panel-route.jpg" width="540" height="861" loading="lazy" alt="Das Lotse-Panel neben einer Anzeige: Route von Trier Hbf nach Bad Camberg mit 1 h 53 min und 188 km mit dem Auto" data-alt-de="Das Lotse-Panel neben einer Anzeige: Route von Trier Hbf nach Bad Camberg mit 1 h 53 min und 188 km mit dem Auto" data-alt-en="The Lotse panel next to an ad: route from Trier Hbf to Bad Camberg, 1 h 53 min and 188 km by car">
+</div></div>
+
+<div class="problem"><div class="wrap">
+  <p><span data-l="de">Du hast eine Anzeige gefunden. Aber wie weit ist das eigentlich – und <span class="hl">wie kommst du hin?</span></span><span data-l="en">You found an ad. But how far is it really – and <span class="hl">how do you get there?</span></span></p>
 </div></div>
 
 <section><div class="wrap">
-  <h2><span data-l="de">Wofür du den Lotse brauchst</span><span data-l="en">What you'll use it for</span></h2>
-  <div class="uc">
-    <article>
-      <div class="ico">🚗</div>
-      <h3><span data-l="de">„Lohnt sich die Fahrt?“</span><span data-l="en">“Is the drive worth it?”</span></h3>
-      <p><span data-l="de">Das Sofa ist 40 € günstiger – aber 90 km entfernt. Der Lotse zeigt dir sofort die Route und die Fahrzeit, mit Auto, ÖPNV, zu Fuß oder Fahrrad. Kein Tab-Wechsel, kein Abtippen der Adresse.</span><span data-l="en">The sofa is €40 cheaper – but 90 km away. The Lotse shows the route and travel time instantly, by car, transit, on foot or bike. No tab switching, no retyping addresses.</span></p>
-    </article>
-    <article>
-      <div class="ico">📱</div>
-      <h3><span data-l="de">„Ist der Preis fair?“</span><span data-l="en">“Is the price fair?”</span></h3>
-      <p><span data-l="de">Handy, Laptop oder Tablet im Angebot? Ein Klick auf „Produktdaten“ liefert RAM, Speicher, Prozessor, Erscheinungsdatum und den üblichen Gebrauchtpreis – per KI-Suche, direkt neben der Anzeige.</span><span data-l="en">Phone, laptop or tablet for sale? One click on “Product specs” gives you RAM, storage, processor, release date and the typical used price – via AI search, right beside the ad.</span></p>
-    </article>
-    <article>
-      <div class="ico">🕘</div>
-      <h3><span data-l="de">„Welche Anzeige war das nochmal?“</span><span data-l="en">“Which ad was that again?”</span></h3>
-      <p><span data-l="de">Wer vergleicht, verliert den Überblick. Der Lotse merkt sich jede Anzeige, die du ansiehst – samt Hinweis, ob du dem Verkäufer schon geschrieben hast. Route prüfen kannst du jederzeit nachträglich.</span><span data-l="en">Comparing means losing track. The Lotse remembers every ad you view – and flags the ones where you already messaged the seller. You can check the route any time later.</span></p>
-    </article>
-    <article>
-      <div class="ico">✉️</div>
-      <h3><span data-l="de">„Der Verkäufer hat geantwortet“</span><span data-l="en">“The seller replied”</span></h3>
-      <p><span data-l="de">Auch in deinen Nachrichten ist das Panel da: Konversation öffnen, Anzeige und Route sehen, Abholung planen.</span><span data-l="en">The panel is there in your messages too: open a conversation, see the ad and the route, plan the pickup.</span></p>
-    </article>
+  <div class="row">
+    <div class="txt">
+      <span class="kicker"><span data-l="de">Route</span><span data-l="en">Route</span></span>
+      <h3><span data-l="de">Startadresse einmal eingeben. Route sofort sehen.</span><span data-l="en">Enter your start address once. See the route instantly.</span></h3>
+      <p><span data-l="de">Adresse oder PLZ eintippen, und das Panel zeigt dir die Google-Maps-Route zum Artikel – mit Fahrzeit und Kilometern. Kein Tab-Wechsel, kein Abtippen der Adresse.</span><span data-l="en">Type an address or postcode and the panel shows the Google Maps route to the item – with travel time and distance. No tab switching, no retyping addresses.</span></p>
+      <ul class="chips"><li>Trier Hbf → Bad Camberg</li><li><b>1 h 53 min</b> · 188 km · <span data-l="de">Auto</span><span data-l="en">car</span></li></ul>
+    </div>
+    <img class="shot" src="img/route-map.jpg" width="539" height="690" loading="lazy" alt="Routenkarte von Trier Hbf nach Bad Camberg, Auto: 1 h 53 min, 188 km" data-alt-de="Routenkarte von Trier Hbf nach Bad Camberg, Auto: 1 h 53 min, 188 km" data-alt-en="Route map from Trier Hbf to Bad Camberg, car: 1 h 53 min, 188 km">
   </div>
+
+  <div class="row flip">
+    <img class="shot" src="img/panel-transit.jpg" width="540" height="861" loading="lazy" alt="Verkehrsmittel-Auswahl im Panel: Auto, ÖPNV, Zu Fuß, Fahrrad; ÖPNV-Route mit 4 h 13 min" data-alt-de="Verkehrsmittel-Auswahl im Panel: Auto, ÖPNV, Zu Fuß, Fahrrad; ÖPNV-Route mit 4 h 13 min" data-alt-en="Travel mode menu in the panel: car, transit, on foot, bike; transit route showing 4 h 13 min">
+    <div class="txt">
+      <span class="kicker"><span data-l="de">Verkehrsmittel</span><span data-l="en">Travel modes</span></span>
+      <h3><span data-l="de">Auto, Bahn/Bus, zu Fuß oder Rad.</span><span data-l="en">Car, bus/train, on foot or by bike.</span></h3>
+      <p><span data-l="de">Ein Klick auf das Verkehrsmittel, und die Route passt sich an. Beim Smartphone in Bad Camberg zeigt der ÖPNV zum Beispiel 4 h 13 min. So weißt du vor der Nachricht, ob sich die Fahrt lohnt.</span><span data-l="en">One click on the travel mode and the route adapts. For the phone in Bad Camberg, transit shows 4 h 13 min, for example. You know whether the trip is worth it before you even write.</span></p>
+      <ul class="chips"><li><span data-l="de">Auto</span><span data-l="en">Car</span></li><li><span data-l="de">ÖPNV</span><span data-l="en">Transit</span></li><li><span data-l="de">Zu Fuß</span><span data-l="en">On foot</span></li><li><span data-l="de">Fahrrad</span><span data-l="en">Bike</span></li></ul>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="txt">
+      <span class="kicker"><span data-l="de">Produktdaten</span><span data-l="en">Product specs</span></span>
+      <h3><span data-l="de">Ist der Preis fair?</span><span data-l="en">Is the price fair?</span></h3>
+      <p><span data-l="de">Der Tab „Produktdaten“ liefert technische Daten aus der KI-Suche von Brave: RAM, Speicher, Prozessor, Display, Akku, Kameras und Erscheinungsdatum. Offene Fragen stellst du direkt im Feld für Rückfragen.</span><span data-l="en">The “Product specs” tab brings technical data from Brave's AI search: RAM, storage, processor, display, battery, cameras and release date. Ask anything else in the follow-up field.</span></p>
+      <ul class="chips"><li>iPhone 17 Pro Max</li><li>RAM · <span data-l="de">Speicher</span><span data-l="en">Storage</span> · <span data-l="de">Prozessor</span><span data-l="en">Processor</span></li><li><span data-l="de">Rückfragen</span><span data-l="en">Follow-ups</span></li></ul>
+    </div>
+    <img class="shot" src="img/panel-specs.jpg" width="540" height="861" loading="lazy" alt="Tab Produktdaten mit der Spezifikationstabelle des iPhone 17 Pro Max" data-alt-de="Tab Produktdaten mit der Spezifikationstabelle des iPhone 17 Pro Max" data-alt-en="Product specs tab with the iPhone 17 Pro Max spec table">
+  </div>
+
+  <div class="row flip">
+    <img class="shot" src="img/panel-history.jpg" width="540" height="861" loading="lazy" alt="Zuletzt angesehene Anzeigen im Panel, eine Anzeige ist als Angeschrieben markiert" data-alt-de="Zuletzt angesehene Anzeigen im Panel, eine Anzeige ist als Angeschrieben markiert" data-alt-en="Recently viewed ads in the panel, one ad is marked “Angeschrieben” (messaged)">
+    <div class="txt">
+      <span class="kicker"><span data-l="de">Zuletzt angesehen</span><span data-l="en">Recently viewed</span></span>
+      <h3><span data-l="de">Welche Anzeige war das nochmal?</span><span data-l="en">Which ad was that again?</span></h3>
+      <p><span data-l="de">Jede Anzeige, die du öffnest, wird gemerkt. Die Liste steht im Panel auf jeder Kleinanzeigen-Seite, und Anzeigen, denen du schon geschrieben hast, tragen die Markierung „Angeschrieben“.</span><span data-l="en">Every ad you open is remembered. The list is in the panel on every Kleinanzeigen page, and ads you already wrote to carry the “Angeschrieben” (messaged) tag.</span></p>
+      <ul class="chips"><li><span data-l="de">Verlauf immer dabei</span><span data-l="en">History always there</span></li><li><b><span data-l="de">Angeschrieben</span><span data-l="en">Angeschrieben</span></b> · <span data-l="de">markiert</span><span data-l="en">tagged</span></li></ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="climax"><div class="wrap">
+  <span class="kicker"><span data-l="de">Nachrichten</span><span data-l="en">Messages</span></span>
+  <h2><span data-l="de">Der Chat läuft. Die Anzeige bleibt direkt daneben.</span><span data-l="en">The chat keeps running. The ad stays right beside it.</span></h2>
+  <p class="lead"><span data-l="de">Das Panel funktioniert auch auf der Nachrichtenseite. Beschreibung, Preis, Ort und Karte der Anzeige stehen weiter neben dem Chat, mit einem Link „Anzeige öffnen“. Du musst nicht mehr zurück zur Anzeige.</span><span data-l="en">The panel also works on the messages page. Description, price, location and map of the ad stay next to the chat, with an “Anzeige öffnen” (open ad) link. You don't have to go back to the ad anymore.</span></p>
+  <img class="shot" src="img/messages.jpg" width="1429" height="840" loading="lazy" alt="Nachrichtenseite: links der Chat, rechts das Panel mit Beschreibung, Preis und Karte des Xiaomi Redmi Note 13 pro in Piesport, 36 min mit dem Auto" data-alt-de="Nachrichtenseite: links der Chat, rechts das Panel mit Beschreibung, Preis und Karte des Xiaomi Redmi Note 13 pro in Piesport, 36 min mit dem Auto" data-alt-en="Messages page: chat on the left, panel on the right with description, price and map of the Xiaomi Redmi Note 13 pro in Piesport, 36 min by car">
+  <ul class="cap"><li>Xiaomi Redmi Note 13 pro · Piesport</li><li><span data-l="de">36 min mit dem Auto</span><span data-l="en">36 min by car</span></li><li><span data-l="de">Link „Anzeige öffnen“</span><span data-l="en">“Anzeige öffnen” link</span></li></ul>
 </div></section>
 
 <section class="alt"><div class="wrap">
-  <h2><span data-l="de">So einfach geht's</span><span data-l="en">How it works</span></h2>
-  <div class="how">
-    <div><b>1</b><p><span data-l="de">Anzeige auf kleinanzeigen.de öffnen.</span><span data-l="en">Open an ad on kleinanzeigen.de.</span></p></div>
-    <div><b>2</b><p><span data-l="de">Dein Panel erscheint rechts – Adresse eingeben, fertig.</span><span data-l="en">Your panel appears on the right – enter your address, done.</span></p></div>
-    <div><b>3</b><p><span data-l="de">Route sehen, Produktdaten prüfen, entscheiden.</span><span data-l="en">See the route, check the specs, decide.</span></p></div>
+  <div class="duo">
+    <article>
+      <h3><span data-l="de">Deutsch und English</span><span data-l="en">German and English</span></h3>
+      <p><span data-l="de">Das Panel startet auf Deutsch. Mit dem DE/EN-Schalter wechselst du mit einem Klick auf Englisch.</span><span data-l="en">The panel starts in German. Switch to English with one click on the DE/EN toggle.</span></p>
+      <img class="shot" src="img/language.jpg" width="528" height="294" loading="lazy" alt="Sprachschalter im Panel: Deutsch und English" data-alt-de="Sprachschalter im Panel: Deutsch und English" data-alt-en="Language toggle in the panel: Deutsch and English">
+    </article>
+    <article>
+      <h3><span data-l="de">Kein Konto. Kein Tracking. Alles lokal.</span><span data-l="en">No account. No tracking. All local.</span></h3>
+      <p><span data-l="de">Kein Server, keine Anmeldung: Verlauf und Einstellungen bleiben in deinem Browser. Deine Startadresse geht nur an Google Maps, der Anzeigentitel nur an Brave/Google für die Produktdaten – genau so, als hättest du selbst gesucht.</span><span data-l="en">No server, no sign-up: history and settings stay in your browser. Your start address goes only to Google Maps, the ad title only to Brave/Google for the specs – exactly as if you had searched yourself.</span></p>
+      <p class="fine" style="margin:0"><span data-l="de">Der Quellcode ist öffentlich – du kannst alles nachlesen. Berechtigungen: kleinanzeigen.de, search.brave.com (Produktdaten) und lokaler Speicher.</span><span data-l="en">The source is public, so you can verify all of it. Permissions: kleinanzeigen.de, search.brave.com (product specs) and local storage.</span></p>
+    </article>
   </div>
-  <p class="fine"><span data-l="de">🌐 Deutsch &amp; English · 🔒 Verlauf bleibt lokal in deinem Browser · kein Konto, kein Tracking</span><span data-l="en">🌐 German &amp; English · 🔒 history stays local in your browser · no account, no tracking</span></p>
 </div></section>
 
 <section class="cta" id="install"><div class="wrap">
-  <h2><span data-l="de">Weniger Rätselraten. Mehr gute Deals.</span><span data-l="en">Less guesswork. More good deals.</span></h2>
-  <p><span data-l="de">Kostenlos für Chrome, Brave und Edge.</span><span data-l="en">Free for Chrome, Brave and Edge.</span></p>
-  <a class="btn" href="https://github.com/bhuwanadhikari/Kleinanzeigen-Route-Panel/archive/refs/heads/main.zip"><span data-l="de">ZIP herunterladen</span><span data-l="en">Download ZIP</span></a>
-  <p class="fine"><span data-l="de">Entpacken, in <code>chrome://extensions</code> den Entwicklermodus aktivieren und „Entpackte Erweiterung laden“ wählen.</span><span data-l="en">Unpack, enable Developer mode in <code>chrome://extensions</code> and choose “Load unpacked”.</span></p>
+  <h2><span data-l="de">Direkt von GitHub installieren</span><span data-l="en">Install straight from GitHub</span></h2>
+  <p><span data-l="de">Kostenlos für Chrome, Brave und Edge. Der Quellcode liegt öffentlich auf GitHub – du lädst die Erweiterung direkt aus dem Repository, ohne ZIP-Datei.</span><span data-l="en">Free for Chrome, Brave and Edge. The source is public on GitHub – you load the extension straight from the repository, no ZIP file.</span></p>
+  <p><a class="btn" href="https://github.com/bhuwanadhikari/Kleinanzeigen-Route-Panel"><span data-l="de">Zum GitHub-Repository</span><span data-l="en">Open the GitHub repository</span></a></p>
+  <ol class="steps">
+    <li><b>1</b><div><p><span data-l="de">Repository klonen</span><span data-l="en">Clone the repository</span></p>
+      <div class="cmd"><code id="clone">git clone https://github.com/bhuwanadhikari/Kleinanzeigen-Route-Panel.git</code><button type="button" id="copy"><span data-l="de">Kopieren</span><span data-l="en">Copy</span></button></div></div></li>
+    <li><b>2</b><div><p><span data-l="de"><code>chrome://extensions</code> öffnen (in Brave <code>brave://extensions</code>, in Edge <code>edge://extensions</code>) und den Entwicklermodus aktivieren.</span><span data-l="en">Open <code>chrome://extensions</code> (<code>brave://extensions</code> in Brave, <code>edge://extensions</code> in Edge) and enable Developer mode.</span></p></div></li>
+    <li><b>3</b><div><p><span data-l="de">„Entpackte Erweiterung laden“ wählen und den geklonten Ordner auswählen.</span><span data-l="en">Choose “Load unpacked” and select the cloned folder.</span></p></div></li>
+    <li><b>4</b><div><p><span data-l="de">Eine Anzeige auf kleinanzeigen.de öffnen – das Panel erscheint rechts.</span><span data-l="en">Open an ad on kleinanzeigen.de – the panel appears on the right.</span></p>
+      <small><span data-l="de">Update später: <code>git pull</code> im Ordner, dann in <code>chrome://extensions</code> neu laden.</span><span data-l="en">Update later: run <code>git pull</code> in the folder, then reload it in <code>chrome://extensions</code>.</span></small></div></li>
+  </ol>
 </div></section>
 
 <footer><div class="wrap">
-  <p class="os"><b>Open source.</b> <span data-l="de">Der Quellcode ist öffentlich auf <a href="https://github.com/bhuwanadhikari/Kleinanzeigen-Route-Panel">GitHub</a> – lies ihn, prüfe ihn, verbessere ihn. Berechtigungen: kleinanzeigen.de, search.brave.com (Produktdaten) und lokaler Speicher.</span><span data-l="en">The source is public on <a href="https://github.com/bhuwanadhikari/Kleinanzeigen-Route-Panel">GitHub</a> – read it, audit it, improve it. Permissions: kleinanzeigen.de, search.brave.com (product specs) and local storage.</span></p>
-  <span data-l="de">Inoffizielles Projekt – nicht mit Kleinanzeigen, Google oder Brave verbunden.</span><span data-l="en">Unofficial project – not affiliated with Kleinanzeigen, Google or Brave.</span>
+  <p class="os"><b>Open source.</b> <span data-l="de">Der Quellcode ist öffentlich auf <a href="https://github.com/bhuwanadhikari/Kleinanzeigen-Route-Panel">GitHub</a> – lies ihn, prüfe ihn, verbessere ihn.</span><span data-l="en">The source is public on <a href="https://github.com/bhuwanadhikari/Kleinanzeigen-Route-Panel">GitHub</a> – read it, audit it, improve it.</span></p>
+  <span data-l="de">Unabhängiges Projekt – nicht mit Kleinanzeigen, eBay, Google oder Brave verbunden.</span><span data-l="en">Independent project – not affiliated with Kleinanzeigen, eBay, Google or Brave.</span>
 </div></footer>
 
 <script>
   const set = (l) => {
     document.documentElement.lang = l;
     document.querySelectorAll(".lang button").forEach((b) => b.classList.toggle("on", b.dataset.set === l));
+    document.querySelectorAll("img[data-alt-de]").forEach((i) => { i.alt = i.dataset["alt" + (l === "de" ? "De" : "En")]; });
     try { localStorage.setItem("kzr-lang", l); } catch (e) {}
   };
   document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => set(b.dataset.set)));
   let saved; try { saved = localStorage.getItem("kzr-lang"); } catch (e) {}
   set(saved || ((navigator.language || "de").toLowerCase().startsWith("de") ? "de" : "en"));
+  document.getElementById("copy").addEventListener("click", (e) => {
+    const btn = e.currentTarget, de = document.documentElement.lang === "de";
+    navigator.clipboard.writeText(document.getElementById("clone").textContent).then(() => {
+      const old = btn.innerHTML; btn.textContent = de ? "Kopiert ✓" : "Copied ✓"; setTimeout(() => (btn.innerHTML = old), 1600);
+    }).catch(() => {});
+  });
 </script>
 </body>
 </html>
