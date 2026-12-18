@@ -56,7 +56,6 @@
   flex: 0 0 var(--kzr-strip, 92px);
   display: flex;
   align-items: center;
-  justify-content: space-between;
   padding: 0 16px;
   background: #fff;
   border-left: 1px solid #fff; /* hides the panel's divider so the header reads as continuous */
@@ -65,8 +64,8 @@
   font-weight: 700;
   gap: 4px;
 }
-#kzr-panel .kzr-head-label { margin-left: 8px; }
-#kzr-panel .kzr-logo { display: inline-flex; flex: 0 0 auto; margin-left: auto; line-height: 0; cursor: default; }
+#kzr-panel .kzr-head-label { margin-left: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#kzr-panel .kzr-logo { display: inline-flex; flex: 0 0 auto; line-height: 0; cursor: default; }
 #kzr-panel .kzr-logo svg { display: block; }
 #kzr-panel .kzr-head button {
   display: inline-flex;
@@ -84,6 +83,7 @@
   line-height: 1;
   cursor: pointer;
 }
+#kzr-panel .kzr-head .kzr-close { margin-left: auto; flex: 0 0 auto; }
 #kzr-panel .kzr-head button:hover { background: var(--kzr-surface); }
 
 #kzr-panel .kzr-band {

@@ -1,4 +1,4 @@
-// Kleinanzeigen Route Panel – entry point: page detection, header icon, polling
+// Kleinanzeigen-Lotse – entry point: page detection, header icon, polling
 (() => {
   const K = (window.KZR = window.KZR || {});
   const { state, alive, set, get, getAd, saveAd, markMessaged, loadSettings, parseAd, fetchAd } = K;

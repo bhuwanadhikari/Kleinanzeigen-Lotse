@@ -81,8 +81,8 @@
     return a;
   }
 
-  // White top strip: collapse (and back) buttons on the left, extension logo at the top right.
-  function buildHead(label, onBack) {
+  // White top strip: (back button,) logo and extension name on the left, collapse button on the right.
+  function buildHead(onBack) {
     const head = el("div", "kzr-head");
     if (onBack) {
       const back = el("button", "", "←");
@@ -90,7 +90,12 @@
       back.addEventListener("click", onBack);
       head.append(back);
     }
-    const close = el("button", "", "×");
+    const logo = el("span", "kzr-logo");
+    logo.title = "Kleinanzeigen-Lotse";
+    logo.innerHTML = LOGO;
+    head.append(logo);
+    head.append(el("span", "kzr-head-label", "Kleinanzeigen-Lotse"));
+    const close = el("button", "kzr-close", "×");
     close.title = "Collapse";
     close.addEventListener("click", () => {
       state.collapsed = true;
@@ -98,11 +103,6 @@
       applyLayout();
     });
     head.append(close);
-    if (label) head.append(el("span", "kzr-head-label", label));
-    const logo = el("span", "kzr-logo");
-    logo.title = "Kleinanzeigen Route Panel";
-    logo.innerHTML = LOGO;
-    head.append(logo);
     return head;
   }
 
@@ -112,7 +112,6 @@
     panel.replaceChildren();
 
     const head = buildHead(
-      "",
       state.mode === "recent"
         ? () => {
             state.adId = null;
@@ -265,7 +264,7 @@
     ensurePanel();
     panel = K.getPanel();
     panel.replaceChildren();
-    const head = buildHead("Recently viewed ads");
+    const head = buildHead();
     const band = el("div", "kzr-band");
     band.append(el("div", "kzr-note", "Pick an ad to see the route to it"));
     panel.append(head, band, el("div", "kzr-nav"));

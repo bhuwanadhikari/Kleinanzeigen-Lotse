@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Kleinanzeigen Route Panel",
+  "name": "Kleinanzeigen-Lotse",
   "version": "1.1.0",
   "description": "Shows a Google Maps route from your location to the ad location on Kleinanzeigen ads and in messages, shows the item's specs from Brave AI search, and remembers visited ads.",
   "permissions": ["storage", "declarativeNetRequest"],
