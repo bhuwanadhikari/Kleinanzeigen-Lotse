@@ -3,8 +3,31 @@
   const state = { adId: null, mode: null, origin: "", travel: "d", collapsed: false, width: 40 };
 
   // ---------- storage helpers ----------
-  const get = (keys) => new Promise((r) => chrome.storage.local.get(keys, r));
-  const set = (obj) => new Promise((r) => chrome.storage.local.set(obj, r));
+  // After the extension is reloaded/updated, content scripts already running in open tabs lose
+  // access to the chrome.* APIs. Detect that so the orphaned copy can stop instead of throwing.
+  const alive = () => {
+    try {
+      return !!(chrome.runtime && chrome.runtime.id && chrome.storage && chrome.storage.local);
+    } catch (e) {
+      return false;
+    }
+  };
+  const get = (keys) =>
+    new Promise((r) => {
+      try {
+        alive() ? chrome.storage.local.get(keys, r) : r({});
+      } catch (e) {
+        r({});
+      }
+    });
+  const set = (obj) =>
+    new Promise((r) => {
+      try {
+        alive() ? chrome.storage.local.set(obj, r) : r();
+      } catch (e) {
+        r();
+      }
+    });
 
   async function loadSettings() {
     const s = await get(["origin", "travel", "collapsed", "width", "lastAdId"]);
@@ -496,7 +519,18 @@
     li.after(item);
   }
 
+  let timer = null;
   function tick() {
+    if (!alive()) {
+      // orphaned by an extension reload: stop polling and remove our UI; a page refresh loads the new copy
+      clearInterval(timer);
+      if (panel) panel.remove();
+      if (toggleBtn) toggleBtn.remove();
+      const msg = document.getElementById("kzr-msg-item");
+      if (msg) msg.remove();
+      document.documentElement.style.paddingRight = "";
+      return;
+    }
     if (!document.body) return;
     ensureMessagesIcon();
     ensurePanel();
@@ -525,6 +559,6 @@
     applyLayout(); // reserve the panel's space immediately so the page doesn't jump
     tick();
     document.addEventListener("DOMContentLoaded", tick);
-    setInterval(tick, 800);
+    timer = setInterval(tick, 800);
   });
 })();
