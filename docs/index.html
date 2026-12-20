@@ -25,7 +25,15 @@
   .hero p { font-size:18px; margin:0 0 24px; max-width:34em; }
   .btn { display:inline-block; background:var(--green); color:#fff; padding:12px 22px; border-radius:8px; font-weight:700; text-decoration:none; }
   .btn:hover { background:var(--green-h); }
-  .btn.ghost { background:transparent; color:var(--text); border:2px solid var(--text); padding:10px 20px; margin-left:8px; }
+  .btn.ghost { background:transparent; color:var(--text); border:2px solid var(--text); padding:10px 20px; }
+  .btns { display:flex; flex-wrap:wrap; gap:10px; }
+  .video { position:relative; aspect-ratio:16/9; border-radius:12px; overflow:hidden; box-shadow:0 14px 44px rgba(0,0,0,.35); background:#000; }
+  .video iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .videosec { background:var(--text); color:#fff; padding:8px 0 56px; }
+  .videosec .wrap { max-width:820px; } .videosec p { text-align:center; color:#d6d4cd; margin:0 0 18px; }
+  .videosec a { color:var(--lime); }
+  .alt-install { max-width:640px; margin:36px auto 0; padding-top:28px; border-top:1px solid rgba(255,255,255,.25); }
+  .alt-install h3 { margin:0 0 6px; font-size:20px; } .alt-install > p { margin:0 0 18px; color:#e6f3d9; }
   .shot { display:block; width:100%; height:auto; border-radius:12px; border:1px solid var(--border); box-shadow:0 10px 36px rgba(0,0,0,.14); background:#fff; }
   .hero .shot { border:0; box-shadow:0 18px 50px rgba(0,0,0,.25); }
   .problem { background:var(--text); color:#fff; text-align:center; padding:44px 0; }
@@ -84,14 +92,22 @@
   <div>
     <h1><span data-l="de">Du musst nicht mehr zurück zur Anzeige.</span><span data-l="en">You don't have to go back to the ad anymore.</span></h1>
     <p><span data-l="de">Sieh direkt, wie weit der Verkäufer weg ist und wie du hinkommst – mit Auto, Bahn/Bus, zu Fuß oder mit dem Rad. Dazu Produktdaten und dein Verlauf, überall auf Kleinanzeigen, auch in den Nachrichten.</span><span data-l="en">See right away how far the seller is and how you get there – by car, bus/train, on foot or by bike. Plus product specs and your history, everywhere on Kleinanzeigen, even in your messages.</span></p>
-    <a class="btn" href="#install"><span data-l="de">Von GitHub installieren</span><span data-l="en">Install from GitHub</span></a>
-    <a class="btn ghost" href="https://github.com/bhuwanadhikari/Kleinanzeigen-Lotse"><span data-l="de">Quellcode ansehen</span><span data-l="en">View source</span></a>
+    <div class="btns">
+      <a class="btn" href="https://chromewebstore.google.com/detail/kleinanzeigen-lotse/mjangmfbpimdegponbdihgaicjhcnlon"><span data-l="de">Im Chrome Web Store hinzufügen</span><span data-l="en">Add to Chrome</span></a>
+      <a class="btn ghost" href="#video"><span data-l="de">Video ansehen</span><span data-l="en">Watch the video</span></a>
+      <a class="btn ghost" href="https://github.com/bhuwanadhikari/Kleinanzeigen-Lotse"><span data-l="de">Quellcode ansehen</span><span data-l="en">View source</span></a>
+    </div>
   </div>
   <img class="shot" src="img/window-travel-mode.jpg" width="1400" height="861" alt="Chrome-Fenster mit einer Kleinanzeigen-Anzeige, rechts daneben das Lotse-Panel mit Routenkarte und geöffneter Verkehrsmittel-Auswahl (Auto, ÖPNV, Zu Fuß, Fahrrad)" data-alt-de="Chrome-Fenster mit einer Kleinanzeigen-Anzeige, rechts daneben das Lotse-Panel mit Routenkarte und geöffneter Verkehrsmittel-Auswahl (Auto, ÖPNV, Zu Fuß, Fahrrad)" data-alt-en="Chrome window with a Kleinanzeigen ad, and the Lotse panel beside it showing the route map with the travel mode menu open (car, transit, on foot, bike)">
 </div></div>
 
 <div class="problem"><div class="wrap">
   <p><span data-l="de">Du hast eine Anzeige gefunden. Aber wie weit ist das eigentlich – und <span class="hl">wie kommst du hin?</span></span><span data-l="en">You found an ad. But how far is it really – and <span class="hl">how do you get there?</span></span></p>
+</div></div>
+
+<div class="videosec" id="video"><div class="wrap">
+  <p><span data-l="de">So sieht es in der Praxis aus:</span><span data-l="en">See it in action:</span> <a href="https://www.youtube.com/watch?v=4APPx1uPkSc"><span data-l="de">Auf YouTube ansehen</span><span data-l="en">Watch on YouTube</span></a></p>
+  <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/4APPx1uPkSc" title="Kleinanzeigen-Lotse – Demo" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 </div></div>
 
 <section><div class="wrap">
@@ -160,10 +176,13 @@
 </div></section>
 
 <section class="cta" id="install"><div class="wrap">
-  <h2><span data-l="de">Direkt von GitHub installieren</span><span data-l="en">Install straight from GitHub</span></h2>
-  <p><span data-l="de">Kostenlos für Chrome, Brave und Edge. Der Quellcode liegt öffentlich auf GitHub – du lädst die Erweiterung direkt aus dem Repository, ohne ZIP-Datei.</span><span data-l="en">Free for Chrome, Brave and Edge. The source is public on GitHub – you load the extension straight from the repository, no ZIP file.</span></p>
-  <p><a class="btn" href="https://github.com/bhuwanadhikari/Kleinanzeigen-Lotse"><span data-l="de">Zum GitHub-Repository</span><span data-l="en">Open the GitHub repository</span></a></p>
-  <ol class="steps">
+  <h2><span data-l="de">Kostenlos im Chrome Web Store</span><span data-l="en">Free in the Chrome Web Store</span></h2>
+  <p><span data-l="de">Ein Klick genug: Funktioniert in Chrome, Brave und Edge. Updates kommen automatisch.</span><span data-l="en">One click is all it takes. Works in Chrome, Brave and Edge, and updates automatically.</span></p>
+  <p><a class="btn" href="https://chromewebstore.google.com/detail/kleinanzeigen-lotse/mjangmfbpimdegponbdihgaicjhcnlon"><span data-l="de">Im Chrome Web Store hinzufügen</span><span data-l="en">Add to Chrome</span></a></p>
+  <div class="alt-install">
+  <h3><span data-l="de">Oder direkt von GitHub installieren</span><span data-l="en">Or install straight from GitHub</span></h3>
+  <p><span data-l="de">Der Quellcode liegt öffentlich auf GitHub – du kannst die Erweiterung auch direkt aus dem Repository laden, ohne ZIP-Datei.</span><span data-l="en">The source is public on GitHub – you can also load the extension straight from the repository, no ZIP file.</span></p>
+  <ol class="steps" style="margin-bottom:0">
     <li><b>1</b><div><p><span data-l="de">Repository klonen</span><span data-l="en">Clone the repository</span></p>
       <div class="cmd"><code id="clone">git clone https://github.com/bhuwanadhikari/Kleinanzeigen-Lotse.git</code><button type="button" id="copy"><span data-l="de">Kopieren</span><span data-l="en">Copy</span></button></div></div></li>
     <li><b>2</b><div><p><span data-l="de"><code>chrome://extensions</code> öffnen (in Brave <code>brave://extensions</code>, in Edge <code>edge://extensions</code>) und den Entwicklermodus aktivieren.</span><span data-l="en">Open <code>chrome://extensions</code> (<code>brave://extensions</code> in Brave, <code>edge://extensions</code> in Edge) and enable Developer mode.</span></p></div></li>
@@ -171,10 +190,13 @@
     <li><b>4</b><div><p><span data-l="de">Eine Anzeige auf kleinanzeigen.de öffnen – das Panel erscheint rechts.</span><span data-l="en">Open an ad on kleinanzeigen.de – the panel appears on the right.</span></p>
       <small><span data-l="de">Update später: <code>git pull</code> im Ordner, dann in <code>chrome://extensions</code> neu laden.</span><span data-l="en">Update later: run <code>git pull</code> in the folder, then reload it in <code>chrome://extensions</code>.</span></small></div></li>
   </ol>
+  </div>
 </div></section>
 
 <footer><div class="wrap">
   <p class="os"><b>Open source.</b> <span data-l="de">Der Quellcode ist öffentlich auf <a href="https://github.com/bhuwanadhikari/Kleinanzeigen-Lotse">GitHub</a> – lies ihn, prüfe ihn, verbessere ihn.</span><span data-l="en">The source is public on <a href="https://github.com/bhuwanadhikari/Kleinanzeigen-Lotse">GitHub</a> – read it, audit it, improve it.</span></p>
+  <a href="https://chromewebstore.google.com/detail/kleinanzeigen-lotse/mjangmfbpimdegponbdihgaicjhcnlon"><span data-l="de">Chrome Web Store</span><span data-l="en">Chrome Web Store</span></a> ·
+  <a href="https://www.youtube.com/watch?v=4APPx1uPkSc"><span data-l="de">Video</span><span data-l="en">Video</span></a> ·
   <a href="privacy/"><span data-l="de">Datenschutz</span><span data-l="en">Privacy policy</span></a> ·
   <span data-l="de">Unabhängiges Projekt – nicht mit Kleinanzeigen, eBay, Google oder Brave verbunden.</span><span data-l="en">Independent project – not affiliated with Kleinanzeigen, eBay, Google or Brave.</span>
 </div></footer>

@@ -4,6 +4,8 @@
 
 **🌐 Website: https://bhuwanadhikari.com.np/Kleinanzeigen-Lotse/**
 
+**🧩 [Add to Chrome – Chrome Web Store](https://chromewebstore.google.com/detail/kleinanzeigen-lotse/mjangmfbpimdegponbdihgaicjhcnlon)** · **▶️ [Watch the demo video](https://www.youtube.com/watch?v=4APPx1uPkSc)**
+
 A browser extension that adds a handy panel next to every ad on [kleinanzeigen.de](https://www.kleinanzeigen.de): the route to the item, product specs, and your recently viewed ads.
 
 *Deutsch: Eine Browser-Erweiterung, die neben jeder Anzeige auf kleinanzeigen.de ein Panel mit Route, Produktdaten und Verlauf einblendet.*
@@ -21,7 +23,11 @@ A browser extension that adds a handy panel next to every ad on [kleinanzeigen.d
 
 No account, no tracking, no server. Everything is stored locally in your browser. Your start address goes only to Google Maps, and the ad title only to Brave/Google to look up specs, exactly as if you had searched yourself. See [PRIVACY.md](PRIVACY.md).
 
-## Install from source
+## Install
+
+**Recommended:** [install from the Chrome Web Store](https://chromewebstore.google.com/detail/kleinanzeigen-lotse/mjangmfbpimdegponbdihgaicjhcnlon) (works in Chrome, Brave and Edge, updates automatically).
+
+### From source
 
 1. Clone this repository.
 2. Open `chrome://extensions` and enable **Developer mode**.
